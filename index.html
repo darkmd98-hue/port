@@ -225,14 +225,14 @@ addEventListener('wheel',wheel,{passive:false});addEventListener('keydown',e=>{i
 $('#bookingForm').addEventListener('submit',e=>{e.preventDefault();const b=$('#bookingSubmit');b.disabled=true;b.innerHTML='<i class="spinner"></i>SENDING';setTimeout(()=>{b.disabled=false;b.textContent='SEND ENQUIRY →';$('#bookingSummary').textContent=$('#sessionType').value;$('#bookingCode').textContent='REFERENCE · PX-'+Math.floor(1000+Math.random()*9000);$('#bookingOverlay').classList.add('show');clearTimeout(bookingTimer);bookingTimer=setTimeout(()=>$('#bookingOverlay').classList.remove('show'),6000)},1100)});
 document.addEventListener('click',e=>{if(!e.target.closest('#cartMenu,#cartToggle'))toggleCart(false);if(!e.target.closest('#mobileNav,#menuToggle'))toggleMobileNav(false)});
 const REELS=[
-  {title:'Reel 1',src:'/reels/reel1.mp4'},
-  {title:'Reel 2',src:'/reels/reel2.mp4'},
-  {title:'Reel 3',src:'/reels/reel3.mp4'},
-  {title:'Reel 4',src:'/reels/reel4.mp4'},
-  {title:'Reel 5',src:'/reels/reel5.mp4'},
-  {title:'Reel 6',src:'/reels/reel6.mp4'},
-  {title:'Reel 7',src:'/reels/reel7.mp4'},
-  {title:'Reel 8',src:'/reels/reel8.mp4'}
+  {title:'Reel 1',src:'/reels/WhatsApp%20Video%202026-12-01%20at%2010.47.55%20AM.mp4'},
+  {title:'Reel 2',src:'/reels/WhatsApp%20Video%202026-12-01%20at%2010.49.39%20AM.mp4'},
+  {title:'Reel 3',src:'/reels/WhatsApp%20Video%202026-12-01%20at%2010.51.22%20AM.mp4'},
+  {title:'Reel 4',src:'/reels/WhatsApp%20Video%202026-12-01%20at%2010.51.40%20AM.mp4'},
+  {title:'Reel 5',src:'/reels/WhatsApp%20Video%202026-12-01%20at%2010.52.17%20AM.mp4'},
+  {title:'Reel 6',src:'/reels/WhatsApp%20Video%202026-12-01%20at%2010.52.35%20AM.mp4'},
+  {title:'Reel 7',src:'/reels/WhatsApp%20Video%202026-12-01%20at%2010.52.55%20AM.mp4'},
+  {title:'Reel 8',src:'/reels/WhatsApp%20Video%202026-12-01%20at%2010.53.17%20AM.mp4'}
 ];
 let ccLitIdx=-1,ccLitSource=null,ccMuted=true,ccOpenToken=0,ccLoadTimer=0,ccCloseTimer=0,ccReduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let ccCloseLit=()=>{},ccTogglePlay=()=>{},ccToggleSound=()=>{};
@@ -248,9 +248,11 @@ function initCreators(){
     const v=el.querySelector('video');
     const markReady=()=>{if(v.videoWidth>0)el.classList.add('cc-ready')};
     v.addEventListener('loadeddata',markReady);
+    v.addEventListener('seeked',markReady);
+    v.addEventListener('canplay',markReady);
     v.addEventListener('loadedmetadata',()=>{if(v.readyState>=2)markReady()});
     v.addEventListener('error',()=>el.classList.remove('cc-ready'));
-    v.src=r.src;
+    v.src=r.src.includes('#')?r.src:`${r.src}#t=0.001`;
     orb.append(el);
     cards.push({el,fig:el.querySelector('figure'),x,y,z,lat,lon,op:'',dim:''});
   });
@@ -263,8 +265,9 @@ function initCreators(){
     if(!force&&Math.abs(w-ccLastW)<20&&Math.abs(h-ccLastH)<20)return;
     ccLastW=w;ccLastH=h;
     const availH=h-84,hr=w<=380?.36:w<=640?.40:.44,wr=w<=380?.46:w<=640?.50:.56,fl=w<=380?108:w<=640?120:150;
-    ccR=Math.max(fl,Math.min(460,availH*hr,w*wr));
-    const scale=w<=380?.32:w<=640?.34:.36,cw=Math.round(Math.max(64,ccR*scale));
+    const rMax=N>12?540:460,rBoost=N>12?Math.min(1.25,Math.sqrt(N/12)):1,cwScale=N>12?Math.sqrt(12/N):1;
+    ccR=Math.max(fl,Math.min(rMax,availH*hr*rBoost,w*wr*rBoost));
+    const scale=w<=380?.32:w<=640?.34:.36,cw=Math.round(Math.max(N>12?44:64,ccR*scale*cwScale));
     ccPersp=w<=380?620:w<=640?760:w<=900?920:1150;
     sec.style.setProperty('--cc-cw',cw+'px');
     sec.style.setProperty('--cc-persp',ccPersp+'px');
