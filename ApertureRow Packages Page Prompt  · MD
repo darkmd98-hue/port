@@ -1,0 +1,246 @@
+# APERTURE ROW: "Packages" page (curved tape-shelf)
+
+Add a new page, **`packages.html`**, to the existing APERTURE ROW site. It shows every service package the shop offers as a **curved shelf of tapes** that recede into depth. The active tape turns to face you and shows its cover. Clicking the cover grows a full-screen **detail sheet** out of it. It is the same layout as a "film archive" hero, rebuilt for services.
+
+Use plain HTML, CSS and vanilla JavaScript in one file (`packages.html`), with no framework and no libraries. **No image files are needed**: every tape spine and cover is drawn as inline SVG from the data below.
+
+**Do not change any existing section or page design.** Only these existing files get small edits (see section 10): `vite.config.js`, and the nav in `index.html` and `tides.html`.
+
+---
+
+## 1. Look and tokens (same as the rest of the site)
+
+```css
+:root{
+  --bg:#0b0c0e; --ink:#eef0f3; --mute:#8d929b; --line:rgba(255,255,255,.1);
+  --blue:#3d7bff; --blue2:#7aa4ff; --card:#121317; --rule:rgba(238,240,243,.55);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --H:min(47vh,33vw);   /* tape height; min(68vw,40svh) on phones */
+  --cy:44%;             /* shelf centre line; 46% on phones */
+}
+```
+
+- **Fonts** (load the same Google Fonts link `index.html` uses, nothing else):
+  - **Barlow Condensed** 500/600/700, uppercase, for titles, tape art and the giant background words
+  - **Barlow Semi Condensed** 500/600, uppercase, letter-spacing .14–.28em, for labels
+  - **Inter** 400/500/600 for body text
+  - No serif, no Japanese fonts, no monospace.
+- `body`: background `--bg`, overflow hidden, `user-select:none`, antialiased. On `(pointer:fine)` hide the native cursor.
+- **Grain:** the same fixed fractal-noise overlay as the rest of the site at opacity .05, static (no blend mode).
+- **`.lbl`:** Barlow Semi Condensed 600, 10.5px, line-height 1, letter-spacing .16em, uppercase.
+- **`.box`:** inline-flex, 21px tall, 0 8px padding, 1px `--rule` border.
+
+**Header:** do NOT build a new one. Copy the site header exactly as it is in `tides.html` (brand with rotating iris logo, nav, cart pill, mobile menu button and `#mobileNav`), including its scroll-shrink behaviour. The page content below starts under that 84px header.
+
+---
+
+## 2. Layout (desktop; everything fixed)
+
+1. **Giant halftone words** behind the shelf, z-index 1: two vertical columns, `writing-mode:vertical-rl`, Barlow Condensed 700 at `min(16vh,10.5vw)`, line-height 1.02, letter-spacing .02em.
+   - Left column: **SERVICES**, at left 2.4vw, top 15vh.
+   - Right column: **PACKAGES**, at right 2.4vw, top 12vh.
+   - The fill is a dot screen: transparent text with `background-clip:text` over `radial-gradient(circle at 50% 50%, rgba(122,164,255,.5) 0 36%, transparent 40%)` at 3×3px, plus a flat `rgba(141,146,155,.12)` wash.
+2. **Floor glow:** centred at `top: calc(var(--cy) + var(--H)*.47)`, width `min(96vw, H*3.6)`, height `H*.26`, `radial-gradient(50% 50% at 50% 40%, rgba(61,123,255,.18), rgba(61,123,255,.06) 55%, transparent 72%)`.
+3. **Shelf:** a full-width section, top `calc(var(--cy) − var(--H)/2 − 50px)`, height `H + 100px`, `perspective:1400px` at `50% 50%`, z-index 10, `touch-action:pan-y`.
+   - A zero-size `.stage` at the centre with `transform-style:preserve-3d`.
+   - **Each tape** is a zero-size `preserve-3d` box with two faces. Faces are H tall, top −H/2, `backface-visibility:hidden`, radius 2px.
+     - **Spine face `.sp`:** width `ws`, `translateZ(d/2)`.
+     - **Cover face `.cv`:** width `d`, `rotateY(90deg) translateZ(ws/2)`, shadow `0 34px 60px -30px rgba(0,0,0,.8)`.
+   - Each face has a black `::after` whose opacity comes from `--shade`.
+4. **Play ring:** a fixed 42px circle with a 1px `--blue` border, `rgba(11,12,14,.8)` fill and a 12px `--blue` triangle, on the cover's lower-left corner (`left = W/2 − d/2 − 6`, `top = shelfCentre + .36H`). It scales in only when the shelf has settled.
+5. **Caption:** a centred grid at `top: calc(var(--cy) + var(--H)/2 + 4.2vh)`, 10px gap. Each line sits in an overflow-hidden mask, `min(80vw,640px)` wide.
+   - **Title:** Barlow Condensed 600 uppercase, `clamp(34px,4vw,58px)`, letter-spacing .01em, colour `--blue2`.
+   - **Subtitle:** `.lbl` 9.5px, letter-spacing .24em, `--ink`: "TURNAROUND · 3 DAYS" (or "DURATION · 20 MIN").
+   - **Rule:** 18×1px, `--blue`.
+   - **Price line:** Barlow Semi Condensed 600, 11px, letter-spacing .12em, `--ink`: "60 € — SERVICE" (or "FREE — CHECK").
+6. **Arrows:** two 44px `--blue` buttons on the title's line at `50% ± min(19vw,250px)`, with 24×12 arrow SVGs (1.2px stroke): `M6 1L1 6l5 5M1 6h23` and its mirror.
+7. **Price ruler (replaces the year timeline):** left and right 36px, bottom 64px, 40px tall.
+   - A `--blue` 1px line at 12px (opacity .75).
+   - A tick every 10 € from 0 to 400. Majors every 50 € are 13px tall at .75 opacity; minors are 7px at .4.
+   - Labels under every 100 €: "0 €", "100", "200", "300", "400 €", in Barlow Semi Condensed 500 9.5px, `--blue2`.
+   - A 9px `--blue` dot rides the line to the active package's price, and a click area covers the whole ruler.
+8. **Footer:** left/right 36px, bottom 24px, `--blue2` `.lbl`s: "© APERTURE ROW · LICHTSTRASSE 12 · BERLIN" on the left, and a link "BOOK A SESSION →" (to `/#visit`) on the right.
+9. **Cursor** (fine pointers only): a 58px fixed ring (z 100) with a 1.5px `--ink` ring, a 6px `--ink` dot and a hidden label "OPEN". It follows with `1 − e^(−16dt)` smoothing.
+   - `.open` (over the settled cover): the ring scales to 1.75 and fills `--blue`, and the label pops in (white).
+   - `.spine` (over other tapes): scale .72.
+   - `.btn` (over buttons, links or the ruler): scale .55, no dot.
+   - Transitions: ring .5s, colours .4s, label .45s.
+
+---
+
+## 3. Package data (sample copy, edit later)
+
+Keep this in one `PACKAGES` array (shelf order = price order). Each package: `id, lines, name, type, price (number, 0 = Free), kind, when, text`.
+`kind` is "DURATION" for the first four and "TURNAROUND" for the rest. Price displays as "Free" when 0, otherwise "N €".
+
+| # | id | lines (cover title) | Name | Type | Price | kind · when | Text |
+|---|---|---|---|---|---|---|---|
+| 0 | check | CONDITION / CHECK | Condition Check | CHECK | Free | DURATION · 20 MIN | Bring any camera in. We open it up, test the shutter, check the seals and tell you honestly what is wrong, with no pressure and no charge. |
+| 1 | viewing | PRIVATE / VIEWING | Private Viewing | VIEWING | Free | DURATION · 45 MIN | An unhurried slot with the cases open. Handle every camera on the shelf and shoot a test frame before you decide. |
+| 2 | estimate | REPAIR / ESTIMATE | Repair Estimate | ESTIMATE | 25 € | DURATION · 30 MIN | We take the camera apart far enough to find the fault, then give you a written price and a time. |
+| 3 | workshop | FILM 101 / WORKSHOP | Film 101 Workshop | WORKSHOP | 35 € | DURATION · 2 H | Loading, metering, focusing and your first roll, taught on a camera you can keep using. Bring your own or borrow one of ours. |
+| 4 | scan | DEVELOP / & SCAN | Develop & Scan | LAB | 45 € | TURNAROUND · 2 DAYS | One roll developed by hand and scanned frame by frame, delivered as high-resolution files. |
+| 5 | seals | LIGHT SEAL / REFRESH | Light Seal Refresh | SERVICE | 60 € | TURNAROUND · 3 DAYS | Old foam out, new seals in. Stops the leaks that fog the edge of your frames. |
+| 6 | meter | METER / CALIBRATION | Meter Calibration | SERVICE | 75 € | TURNAROUND · 3 DAYS | The light meter is checked against a reference and adjusted, so your exposures match what the dial says. |
+| 7 | shutter | SHUTTER / TIMING | Shutter Timing | SERVICE | 90 € | TURNAROUND · 4 DAYS | Every speed from one second to the fastest is timed and tuned so the shutter fires the way it should. |
+| 8 | clean | CLEAN / & LUBE | Clean & Lube | SERVICE | 140 € | TURNAROUND · 5 DAYS | Body opened, old grease removed, moving parts re-lubricated and the finder cleaned. |
+| 9 | lens | LENS / OVERHAUL | Lens Overhaul | SERVICE | 180 € | TURNAROUND · 6 DAYS | Glass cleaned element by element, the focus helicoid re-greased and the focus checked. |
+| 10 | full | FULL BENCH / SERVICE | Full Bench Service | SERVICE | 260 € | TURNAROUND · 7 DAYS | The whole 48-point check: opened, cleaned, calibrated and tested, then returned with a fresh roll and a final frame. |
+| 11 | complete | COMPLETE / PACKAGE | Complete Package | BUNDLE | 350 € | TURNAROUND · 10 DAYS | The full bench service plus a shooter kit and a 12-month warranty, ready to give or to use on the first day. |
+
+Render the 12 packages **three times** (36 tapes, virtual index `v = copy×12 + i`). Start at `s = T = 5 + 12`, so the page opens on **Light Seal Refresh**.
+
+---
+
+## 4. Drawing the tapes (inline SVG, no image files)
+
+Build `spineSVG(pkg)` and `coverSVG(pkg)` as inline SVG strings, used for the faces and for the detail poster.
+
+**Colour schemes** (cycle by `index % 4`; the spine and the cover of one package use the same scheme):
+
+| # | body | text | accent |
+|---|---|---|---|
+| 0 | `#eef0f3` | `#0b0c0e` | `#3d7bff` |
+| 1 | `#3d7bff` | `#ffffff` | `#0b0c0e` |
+| 2 | `#1a1c22` | `#eef0f3` | `#7aa4ff` |
+| 3 | `#7aa4ff` | `#0b0c0e` | `#0b0c0e` |
+
+Dark tapes (scheme 2) also get a 1px `rgba(255,255,255,.14)` inner border so they read against the dark page.
+
+**Spine** (viewBox 142 × 840, the same aspect as the face):
+- the body rectangle, with a worn edge: two thin lighter lines near the left and right edges
+- a small aperture icon at the top (a circle with 6 blade strokes, in the accent colour)
+- the package name vertical (`writing-mode:vertical-rl`, rotated 180° so it reads bottom-to-top), Barlow Condensed 600 uppercase, about 56px
+- "APERTURE ROW" as a small vertical label under the name
+- a boxed "PKG" plus the number ("05") at the bottom
+
+**Cover** (viewBox 474 × 900):
+- the body rectangle with a thin inner border
+- top: "APERTURE ROW" (Barlow Semi Condensed 600, letter-spacing .24em) and "SERVICE PACKAGE" under it
+- the title `lines` stacked, Barlow Condensed 700 uppercase, about 92px, tight line-height
+- centre: a large aperture iris illustration (9 blades clipped to a circle, like the Bench iris on the main page), in the accent colour with a blue radial glow behind it
+- bottom: the price in large type (Barlow Condensed 700, about 72px; "FREE" when 0), and a boxed "PKG 06 / 12" badge in the corner
+
+---
+
+## 5. Arc geometry (the core of the design)
+
+**Measured values.** Measure H with a probe element of `height:var(--H)`. Then:
+- `ws = H·142/840`, `d = H·474/900`, `gap = H·.035`
+- `U = H·1.3` on desktop, `H·1.05` below 768px (the depth falloff)
+- `P = 1400` (the CSS perspective)
+
+**Functions:**
+- **Relative index:** `rel(v,s) = ((v−s) mod 36)` mapped into [−18, 18).
+- **Arc length from the centre:** `F(r) = r·(ws+gap) + (d − ws + 1.4·gap)·B(r)`, where `B(r) = (r + sin(πr)/π)/2` for |r| < 1 and `±.5` otherwise. The open cover pushes its neighbours apart smoothly.
+- **Screen scale at arc length u:** `scl(u) = 1/(1 + (|u|/U)^1.6)`.
+- **Screen x:** the integral of `scl`. Precompute `XS` by stepping u from 0 to 3U in 2px steps, accumulating `2/(1+(u/U)^1.6)`. Then `xsc(u) = sign(u)·XS[|u|/2]`. Far spines pack tighter in screen space.
+
+**Per tape, every frame:**
+- `o = smoothstep(max(0, 1−|r|))`: 0 for a spine, 1 for the open cover.
+- `u = F(r)`. If `|u| > U·1.95`, hide the tape.
+- `sc = scl(u)` and `k = 1/sc`. The tape sits at the depth that gives this on-screen scale:
+  - `z = P·(1−k) + o·H·.1`
+  - `x = xsc(u)·k`
+  - `y = (H·.5·(1−sc)·.42 + o·H·.012 − lift·H·.05)·k`, so far tapes sink a little, forming the bowl.
+- `rotateY = sign(u)·min(1,|u|/U)·26°·(1−o) − 90°·o + tiltY·o`, and `rotateX = tiltX·o`.
+- Transform: `translate3d(x,y,z) rotateX() rotateY()`. z-index `round(3000+z)`.
+- **Shading:** the spine's `--shade` is `min(.6, o·.55 + (1−sc)·.32)`, so far spines darken. The cover's `--shade` is `(1−o)·.82`.
+- **Hover lift:** a hovered non-active tape (`|r| > .5`) eases its lift to 1 at `1−e^(−12dt)`.
+
+**Motion** (one `requestAnimationFrame` loop plus the Web Animations API; no opacity fades, every reveal is a mask slide, a clip or a scale):
+- **Spring:** `s += (T−s)·(1−e^(−k·dt))`, with k = 5.2, or 18 while dragging. `dt` is capped at 50ms. When `s` passes ±4 loops, shift `s` and `T` by whole loops.
+- **Active package:** `round(s) mod 12`. On change, swap the caption with `dir = sign(T−s)`.
+- **Ruler dot:** interpolate the price between the packages at `floor(s)` and `floor(s)+1`. On the 350 € → 0 € wrap, jump at the halfway point. It eases at `1−e^(−14dt)` and jumps directly when more than 100 € away. Left is `price/400`.
+- **Cover tilt:**
+  - The pointer is "on the cover" when it is within `.55d` of the screen centre and `.55H` of the shelf centre, the shelf has settled (`|T−s| < .3`) and the detail is closed.
+  - On the cover: `tiltY → (mx−W/2)/(.55d)·8°` and `tiltX → −(my−cy)/(H/2)·5°`.
+  - Elsewhere: `tiltY → (mx−W/2)/W·4°` and `tiltX → 0`.
+  - Both ease at `1−e^(−7dt)`.
+- **Play ring scale:** `smoothstep(max(0, 1−|T−s|·3))`, or 0 while the detail is open.
+
+**Inputs:**
+- **Click a tape:** the active one opens the detail; any other glides to `round(T + r)`. Clicks are ignored after a drag.
+- **Keys:** ←/→ step ±1. Enter opens, Escape closes.
+- **Drag:** `T = T0 − dx/(ws+gap)` once moved more than 5px. Release snaps to the nearest integer.
+- **Wheel:** `T += delta/(ws+gap)·.5`, using the larger axis, then snaps after 160ms idle. Ignored while the detail is open.
+- **Ruler click:** convert x to a price and jump to the package with the nearest price by the shortest way round.
+
+---
+
+## 6. Caption swap (mask slide)
+
+- A new span is appended over the old one inside the mask.
+- The new span slides from `translateY(dir·105%)` to 0.
+- Each old span slides from its current transform to `translateY(−dir·105%)` and is then removed.
+- Timing: 650ms, `cubic-bezier(.2,.8,.2,1)`, `fill both`.
+
+---
+
+## 7. Detail sheet
+
+A fixed full-screen `.detail` in `--card`, z-index 60 (below the site header's z-index so the header stays on top), hidden until opened.
+
+- **Grid:** two columns with a 4vw gap and padding `110px 6vw 56px 7vw`.
+- **Close button:** a boxed `.lbl` "CLOSE" at the top-right under the header.
+
+**Left column:** vertically centred, max 520px, 18px gap. Each line sits in its own mask:
+1. The `.lbl` subtitle in `--blue2`: "SERVICE PACKAGE · 05 / 12".
+2. The title: Barlow Condensed 600 uppercase, `clamp(52px,6vw,96px)`, line-height .92, `--ink`.
+3. The meta line (`--mute`): "60 € / 3 DAYS / SERVICE".
+4. The text paragraph: Inter 17px, line-height 1.55, `#c3c7cf`, max 42ch.
+5. A small `--mute` Inter line: "Done by hand at the bench in Berlin. 12-month warranty on every service."
+6. A blue pill button "BOOK THIS PACKAGE →" linking to `/#visit` (44px tall, `--blue` background, white text; hover `--blue2` with dark text).
+
+**Right column:** the cover drawing (`coverSVG`) as the poster, an SVG with viewBox 474 × 900 and height `min(100%,78vh)`.
+- It is masked by seven white circles in a group.
+- **Ink filter on that group:** `feTurbulence` fractalNoise, baseFrequency .011, 3 octaves, seed 7, into `feDisplacementMap` with scale 120 (R/G channels).
+- **Circles** (cx, cy, delay ms): (150,330,0) (340,600,120) (250,120,220) (90,760,300) (400,250,360) (260,860,420) (230,470,180).
+
+**Open:**
+1. Snap T, fill in the texts, draw the poster, and reset the radii to 0.
+2. Read the cover face's projected `getBoundingClientRect`.
+3. Animate the sheet's `clip-path` from `inset(top right bottom left round 3px)` (the cover rect) to `inset(0 round 0)` over **1050ms** with `cubic-bezier(.76,0,.18,1)`. A rectangle grows straight out of the cover to fill the screen.
+4. The text lines rise from `translateY(110%)` over 900ms, with delays of `620 + i·75` ms.
+5. From 520ms, each circle grows from 0 to r = 720 over 1250ms after its delay (ease-out cubic). The poster bleeds in as ragged ink blots.
+
+**Close:** the reverse clip back to the current cover rect over 850ms, then hide the sheet and cancel its animations.
+
+---
+
+## 8. Phones (≤ 767px)
+
+- `--H:min(68vw,40svh)` and `--cy:46%`.
+- Giant words at 22vw and .8 opacity.
+- Caption title 30px. The arrows drop to bottom 118px at the screen edges.
+- Ruler: 16px sides, bottom 54px, and every other label hidden.
+- Detail: one scrolling column, poster first at 46svh, title 46px.
+- No custom cursor. Finger drag scrubs the shelf, and a vertical swipe still scrolls.
+
+## 9. Reduced motion
+
+The spring and lift are instant. Captions swap without sliding. The sheet and text animations take 1ms. The ink starts fully open so the poster shows at once.
+
+---
+
+## 10. Wiring into the site (small edits to existing files)
+
+1. **`vite.config.js`:** add `packages.html` as a third input next to `index.html` and `tides.html`, so `pnpm build` outputs all three pages.
+2. **Nav, desktop and `#mobileNav`, in `index.html`, `tides.html` and `packages.html`:** add a **PACKAGES** link to `/packages.html`, placed just before VISIT (after CREATORS in `index.html`). On the packages page the PACKAGES link shows the active (blue underline) state.
+3. In `packages.html`, the other links must point to the main page: `/#bench`, `/#catalog`, `/#creators`, `/#visit`, and POSTERS to `/tides.html`.
+4. Do not edit any other file or section.
+
+---
+
+## 11. Check before you finish
+
+- `/packages.html` opens from the new PACKAGES link, with the same header, fonts and colours as the rest of the site. No white or paper-coloured areas.
+- The shelf shows tapes curving away to both sides, getting smaller and darker. The tape in the middle is turned to show its cover, over a soft blue glow.
+- Arrow keys, drag, wheel, clicking a spine and clicking the ruler all move the shelf. The caption slides in and out, and the dot glides to the active price.
+- Clicking the cover grows the detail sheet out of it, with the ink-blot reveal. Close reverses it. "BOOK THIS PACKAGE →" goes to the Visit form.
+- At 390px wide there is no horizontal scroll, and the page still works by touch.
+- `pnpm build` produces all three pages in `dist/`.
+
+## Output
+
+`packages.html` (new), plus the small edits to `vite.config.js`, `index.html` and `tides.html` described in section 10.
