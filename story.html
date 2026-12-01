@@ -1,0 +1,1998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APERTURE ROW — Tides in Motion</title>
+  <meta name="description" content="Tides in Motion: From shore to product, built through real process. A scroll story by Aperture Row Berlin.">
+  <meta name="theme-color" content="#0b0c0e">
+
+  <!-- Inter Variable Font (100–900) -->
+  <style>
+    @font-face {
+      font-family: 'Inter';
+      font-weight: 100 900;
+      font-display: swap;
+      src: url('https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2') format('woff2');
+    }
+
+    /* Part 1 Header Fonts for the retained fixed header */
+    @font-face {
+      font-family: 'Barlow Condensed';
+      font-weight: 500 700;
+      font-display: swap;
+      src: local('Barlow Condensed');
+    }
+  </style>
+
+  <style>
+    /* =========================================================================
+       1. COLOUR TOKENS & RESET (Reused from Part 1)
+       ========================================================================= */
+    :root {
+      --bg: #0b0c0e;
+      --ink: #eef0f3;
+      --mute: #8d929b;
+      --line: rgba(255, 255, 255, 0.1);
+      --blue: #3d7bff;
+      --blue2: #7aa4ff;
+      --card: #121317;
+      --sub-line: #c3c7cf;
+      --amber: #e59838;
+
+      --out: cubic-bezier(0.16, 1, 0.3, 1);
+      --io: cubic-bezier(0.77, 0, 0.18, 1);
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --e-glide: cubic-bezier(0.25, 0.75, 0.2, 1);
+
+      /* Dynamic scaling properties (updated in JS on load & resize) */
+      --u: 1px;
+      --edge: 32px;
+      --hfs: 96px;
+      --ic: 60px;
+      --pfs: 44px;
+      --sfs: 56px;
+      --mfs: 72px;
+      --camw: 260px;
+      --cw: 218px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    html {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      font-weight: 500;
+      overflow-x: clip;
+      overflow-y: scroll;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    html::-webkit-scrollbar, body::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      position: relative;
+      overflow-x: clip;
+      line-height: 1.4;
+    }
+
+    /* Fixed SVG fractal-noise grain overlay at opacity .05 */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      opacity: 0.05;
+      z-index: 9990;
+    }
+
+    a, button {
+      color: inherit;
+      text-decoration: none;
+      font-family: inherit;
+    }
+
+    /* =========================================================================
+       2. FIXED HEADER (FROM PART 1)
+       84px tall, 70px once scrolled, z-index 50. Above everything.
+       NO other nav bar, no logo animation, no (Home/Team/Cases/Features/Pricing/Contact)
+       ========================================================================= */
+    #header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 84px;
+      padding: 0 var(--edge);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 50;
+      transition: height 0.35s var(--out), background-color 0.35s var(--out), backdrop-filter 0.35s var(--out), border-color 0.35s var(--out);
+      border-bottom: 1px solid transparent;
+      user-select: none;
+    }
+
+    #header.scrolled {
+      height: 70px;
+      background-color: rgba(11, 12, 14, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom-color: var(--line);
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+    }
+
+    .brand-logo-svg {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 8px rgba(61, 123, 255, 0.35));
+    }
+
+    .brand-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-name {
+      font-family: 'Barlow Condensed', 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 23px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .brand-tagline {
+      font-family: 'Barlow Semi Condensed', 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 10.5px;
+      letter-spacing: 0.24em;
+      color: var(--mute);
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .cart-pill {
+      height: 40px;
+      padding: 0 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 11.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 0.25s, background-color 0.25s;
+    }
+
+    .cart-pill:hover {
+      border-color: rgba(255, 255, 255, 0.3);
+      background-color: rgba(255, 255, 255, 0.03);
+    }
+
+    .cart-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .btn-book {
+      height: 40px;
+      padding: 0 20px;
+      background: var(--blue);
+      color: #fff;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 11.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: none;
+      transition: background-color 0.25s, transform 0.25s var(--spring), box-shadow 0.25s;
+      box-shadow: 0 4px 16px rgba(61, 123, 255, 0.28);
+    }
+
+    .btn-book:hover {
+      background: var(--blue2);
+      color: #0b0c0e;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 22px rgba(61, 123, 255, 0.45);
+    }
+
+    /* =========================================================================
+       3. SECTION: #story (1600vh)
+       ========================================================================= */
+    #story {
+      height: 1600vh;
+      position: relative;
+      background: var(--bg);
+    }
+
+    /* Hero header: absolute top 0, 100vh, z-index 9, scrolls 1:1 */
+    .hero-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      z-index: 9;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .hero-headline-holder {
+      position: absolute;
+      top: 41%;
+      left: 0;
+      width: 100%;
+      height: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: var(--hfs);
+      font-weight: 560;
+      letter-spacing: -0.035em;
+      line-height: 1;
+      color: var(--ink);
+      will-change: opacity, transform;
+    }
+
+    .hero-headline-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      white-space: nowrap;
+      transition: transform 0.22s var(--e-glide);
+    }
+
+    .word-row {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .char-span {
+      display: inline-block;
+      overflow: hidden;
+      clip-path: inset(0 100% 0 0);
+      will-change: clip-path;
+    }
+
+    .char-span.space {
+      width: 0.28em;
+    }
+
+    .icon-layer {
+      display: inline-flex;
+      align-items: center;
+      margin-left: calc(var(--ic) * 0.32);
+      gap: calc(var(--ic) * 0.2);
+    }
+
+    .pixel-icon-wrap {
+      width: var(--ic);
+      height: var(--ic);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transform-origin: center center;
+      will-change: transform, opacity, filter;
+      opacity: 0;
+      transform: scale(0);
+    }
+
+    .pixel-icon-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Paper plane element (62u square) */
+    .paper-plane {
+      position: absolute;
+      width: calc(62 * var(--u));
+      height: calc(62 * var(--u));
+      pointer-events: none;
+      z-index: 15;
+      opacity: 0;
+      transform-origin: center center;
+      will-change: transform, opacity;
+      /* Sprite crop: plane [.594,.613,.891,.816] */
+      background-size: 336.7003% 492.6108%;
+      background-position: 84.4950% 76.9134%;
+      background-repeat: no-repeat;
+    }
+
+    /* Pinned Stage: position: sticky, top 0, height 100vh */
+    .story-pinned-stage {
+      position: sticky;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      background: var(--bg);
+      user-select: none;
+    }
+
+    /* Process Block (z 4) */
+    .process-block {
+      position: absolute;
+      top: 20%;
+      left: 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 16px;
+      z-index: 4;
+      pointer-events: auto;
+      opacity: 0;
+      will-change: opacity, transform;
+    }
+
+    .process-title {
+      font-size: var(--pfs);
+      font-weight: 500;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .process-title strong {
+      font-weight: 600;
+      color: var(--mute);
+    }
+
+    .process-word {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(0.35em);
+      filter: blur(6px);
+      transition: opacity 0.55s var(--out), transform 0.55s var(--out), filter 0.55s var(--out);
+    }
+
+    .process-word.revealed {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    /* Chip showing Grid C top-right cell (sailboat) */
+    .process-chip {
+      display: inline-block;
+      width: 1.05em;
+      height: 0.92em;
+      border-radius: 0.16em;
+      vertical-align: -0.12em;
+      margin: 0 0.14em;
+      box-shadow: 0 0.06em 0.18em rgba(0, 0, 0, 0.5);
+      border: 1px solid var(--line);
+      background-size: 200% 200%;
+      background-position: 100% 0%;
+      background-repeat: no-repeat;
+    }
+
+    .process-subline {
+      font-size: calc(var(--pfs) * 0.27);
+      font-weight: 400;
+      color: var(--sub-line);
+      margin-top: calc(var(--pfs) * 0.42);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.5s var(--out), transform 0.5s var(--out);
+    }
+
+    .process-subline.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .process-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: calc(var(--pfs) * 0.64);
+      font-size: calc(var(--pfs) * 0.25);
+      font-weight: 600;
+      padding: 0 calc(var(--pfs) * 0.32) 0 calc(var(--pfs) * 0.28);
+      border-radius: calc(var(--pfs) * 0.2);
+      margin-top: calc(var(--pfs) * 0.38);
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.5s var(--out), transform 0.5s var(--out), background-color 0.25s;
+    }
+
+    .process-btn:hover {
+      background: var(--blue2);
+      color: #0b0c0e;
+    }
+
+    .process-btn.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .process-btn svg {
+      width: 14px;
+      height: 14px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Cards Layer (z 2): 12 cards */
+    .cards-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .card-item {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: var(--cw);
+      height: calc(var(--cw) * 1.32);
+      border-radius: calc(var(--cw) * 0.075);
+      margin-top: calc(-0.66 * var(--cw));
+      margin-left: calc(-0.5 * var(--cw));
+      background-size: 200% 200%;
+      background-repeat: no-repeat;
+      box-shadow: 0 calc(var(--cw) * 0.03) calc(var(--cw) * 0.09) rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+      transform-origin: center center;
+      will-change: transform, opacity;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    /* Sky Panel (z 6) */
+    .sky-panel {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      pointer-events: none;
+      display: none;
+      overflow: hidden;
+      will-change: clip-path;
+    }
+
+    .sky-plate {
+      position: absolute;
+      inset: -4%;
+      width: 108%;
+      height: 108%;
+      object-fit: cover;
+      will-change: transform;
+    }
+
+    .sky-video {
+      position: absolute;
+      left: -4%;
+      top: -4%;
+      width: 108%;
+      height: 108%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1.2s ease;
+      will-change: transform, opacity;
+    }
+
+    .sky-veil {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(61, 123, 255, 0.30), rgba(11, 12, 14, 0.38));
+      pointer-events: none;
+    }
+
+    .sky-camera {
+      position: absolute;
+      left: 50%;
+      top: 51%;
+      width: var(--camw);
+      height: calc(var(--camw) / 1.094);
+      margin-left: calc(-0.5 * var(--camw));
+      margin-top: calc(-0.5 * var(--camw) / 1.094);
+      /* Sprite crop: camera [.148,.141,.879,.809] */
+      background-size: 136.7989% 149.7006%;
+      background-position: 55.0186% 42.4699%;
+      background-repeat: no-repeat;
+      filter: drop-shadow(0 calc(var(--camw) * 0.12) calc(var(--camw) * 0.08) rgba(0, 0, 0, 0.45));
+      transform-origin: 54% 31%;
+      will-change: transform;
+      z-index: 2;
+    }
+
+    .sky-words-tl {
+      position: absolute;
+      left: var(--edge);
+      top: 104px;
+      font-size: var(--sfs);
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      z-index: 3;
+      white-space: nowrap;
+    }
+
+    .sky-words-br {
+      position: absolute;
+      right: var(--edge);
+      bottom: 46px;
+      font-size: var(--sfs);
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      z-index: 3;
+      white-space: nowrap;
+    }
+
+    .sky-word {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(0.3em);
+      filter: blur(6px);
+      transition: opacity 0.6s var(--out), transform 0.6s var(--out), filter 0.6s var(--out);
+    }
+
+    .sky-word.revealed {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    .sky-word.grey {
+      color: var(--mute);
+    }
+
+    /* Blackout Layer (z 8) */
+    .blackout-layer {
+      position: absolute;
+      inset: 0;
+      background: var(--bg);
+      opacity: 0;
+      z-index: 8;
+      pointer-events: none;
+      will-change: opacity;
+    }
+
+    /* =========================================================================
+       4. SECTION: #manifesto (950vh)
+       ========================================================================= */
+    #manifesto {
+      height: 950vh;
+      position: relative;
+      background: var(--bg);
+    }
+
+    .manifesto-sticky-stage {
+      position: sticky;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      background: var(--bg);
+      user-select: none;
+    }
+
+    .manifesto-track {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translate3d(0, -50%, 0);
+      display: flex;
+      align-items: center;
+      gap: calc(var(--mfs) * 0.32);
+      white-space: nowrap;
+      font-size: var(--mfs);
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      will-change: transform;
+    }
+
+    .manifesto-word {
+      display: inline-block;
+      will-change: transform, opacity;
+    }
+
+    .manifesto-char {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(0.55em) rotate(14deg);
+      transform-origin: bottom left;
+      transition: opacity 0.5s var(--out), transform 0.5s var(--out);
+      will-change: transform, opacity;
+    }
+
+    .manifesto-char.revealed {
+      opacity: 1;
+      transform: translateY(0) rotate(0deg);
+    }
+
+    .manifesto-word.grey {
+      color: var(--mute);
+    }
+
+    /* 3D Stickers and Trinkets */
+    .manifesto-item {
+      display: inline-flex;
+      align-items: center;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .sticker-pop {
+      transform: scale(0) rotate(-14deg);
+      opacity: 0;
+      transition: transform 0.5s var(--spring), opacity 0.5s var(--out);
+      transform-origin: center center;
+      will-change: transform, opacity;
+    }
+
+    .sticker-pop.revealed {
+      opacity: 1;
+      transform: scale(1) rotate(var(--rest-rot, 0deg));
+    }
+
+    /* Intro block (font .72em, two rows, gap .26em) */
+    .manifesto-intro {
+      font-size: 0.72em;
+      display: inline-flex;
+      flex-direction: column;
+      gap: 0.26em;
+      position: relative;
+      line-height: 1.1;
+      margin-right: 0.5em;
+    }
+
+    /* Small labels (font .24em of the line) */
+    .manifesto-small-label {
+      position: absolute;
+      font-size: 0.24em;
+      padding: 0.3em 0.6em;
+      border-radius: 0.16em;
+      box-shadow: 0 0.12em 0.3em rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--line);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      z-index: 5;
+    }
+
+    /* Big labels (font .42em of the line) */
+    .manifesto-big-label {
+      display: inline-flex;
+      align-items: center;
+      position: relative;
+      font-size: 0.42em;
+      padding: 0.28em 0.62em 0.3em;
+      border-radius: 0.16em;
+      box-shadow: 0 0.12em 0.3em rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--line);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .amber-label-dot {
+      position: absolute;
+      top: 3px;
+      right: 4px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--ink);
+    }
+
+    /* Sprite 3D objects */
+    .sprite-conch {
+      display: inline-block;
+      width: 1.25em;
+      height: calc(1.25em / 1.066);
+      background-size: 311.5265% 332.2259%;
+      background-position: 16.0530% 17.3104%;
+      background-repeat: no-repeat;
+    }
+
+    .sprite-pearl {
+      display: inline-block;
+      width: 0.8em;
+      height: 0.8em;
+      background-size: 420.1681% 411.5226%;
+      background-position: 82.0210% 20.0793%;
+      background-repeat: no-repeat;
+    }
+
+    .sprite-capsule {
+      display: inline-block;
+      width: 1.05em;
+      height: calc(1.05em / 2.365);
+      background-size: 308.6420% 729.9270%;
+      background-position: 13.9053% 76.0139%;
+      background-repeat: no-repeat;
+    }
+
+    .sparkle-icon {
+      width: 0.34em;
+      height: 0.34em;
+      display: inline-block;
+      margin: 0 0.1em;
+    }
+
+    .sparkle-icon svg {
+      width: 100%;
+      height: 100%;
+      fill: var(--blue2);
+      display: block;
+    }
+
+    .manifesto-spacer {
+      width: 30vw;
+      flex-shrink: 0;
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+      }
+      #story, #manifesto {
+        height: auto !important;
+      }
+      .story-pinned-stage, .manifesto-sticky-stage {
+        position: relative !important;
+        height: auto !important;
+      }
+      .sky-video {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Static Grain Noise Overlay -->
+  <svg class="grain-overlay" aria-hidden="true">
+    <filter id="noiseFilter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0"/>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#noiseFilter)" />
+  </svg>
+
+  <!-- =========================================================================
+       1. FIXED HEADER (FROM PART 1)
+       84px tall, 70px once scrolled, z-index 50.
+       NO OTHER NAV BAR IS BUILT.
+       ========================================================================= -->
+  <header id="header">
+    <a class="brand-wrap" href="part1.html" aria-label="Aperture Row home">
+      <svg class="brand-logo-svg" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="19" fill="#3d7bff" />
+        <g id="header-aperture-blades" transform-origin="20 20">
+          <line x1="20" y1="5" x2="31" y2="28" stroke="#0b0c0e" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="33" y1="12" x2="16" y2="34" stroke="#0b0c0e" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="34" y1="26" x2="9" y2="25" stroke="#0b0c0e" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="20" y1="35" x2="9" y2="12" stroke="#0b0c0e" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="7" y1="28" x2="24" y2="6" stroke="#0b0c0e" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="6" y1="14" x2="31" y2="15" stroke="#0b0c0e" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="20" cy="20" r="5.5" fill="#3d7bff" stroke="#0b0c0e" stroke-width="1.4"/>
+        </g>
+      </svg>
+      <div class="brand-title-group">
+        <span class="brand-name">APERTURE ROW</span>
+        <span class="brand-tagline">VINTAGE CAMERAS · BERLIN</span>
+      </div>
+    </a>
+
+    <div class="header-actions">
+      <button class="cart-pill" onclick="window.location.href='part1.html#catalog'">
+        <span>CART</span>
+        <span class="cart-badge" id="cart-badge">0</span>
+      </button>
+      <a class="btn-book" href="part1.html#visit">BOOK A SESSION</a>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       2. SECTION: #story (1600vh)
+       ========================================================================= -->
+  <section id="story">
+    <!-- Hero (header, absolute top 0, 100vh, z 9, scrolls 1:1) -->
+    <header class="hero-container" id="hero">
+      <div class="hero-headline-holder" id="hero-headline-holder" role="heading" aria-level="1" aria-label="Tides in Motion">
+        <div class="hero-headline-inner" id="hero-headline-inner">
+          <div class="word-row" id="word-row"></div>
+          <div class="icon-layer" id="icon-layer"></div>
+        </div>
+      </div>
+      <!-- Flying Paper Plane -->
+      <div class="paper-plane" id="paper-plane"></div>
+    </header>
+
+    <!-- Pinned Stage (sticky top 0, 100vh) -->
+    <div class="story-pinned-stage" id="story-stage">
+      <!-- Process Block (z 4) -->
+      <div class="process-block" id="process-block">
+        <h2 class="process-title" id="process-title">
+          <span class="process-word"><strong>From</strong></span>
+          <span class="process-word">shore</span>
+          <span class="process-chip" id="process-chip"></span>
+          <span class="process-word"><strong>to</strong></span>
+          <span class="process-word">product</span>
+          <br>
+          <span class="process-word">built</span>
+          <span class="process-word"><strong>through</strong></span>
+          <span class="process-word">real</span>
+          <span class="process-word">process</span>
+        </h2>
+        <p class="process-subline" id="process-subline">Turning concepts into working digital products.</p>
+        <button class="process-btn" id="process-btn" onclick="window.location.href='part1.html#catalog'">
+          <span>View All Collections</span>
+          <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </button>
+      </div>
+
+      <!-- Cards Layer (z 2): 12 cards -->
+      <div class="cards-layer" id="cards-layer"></div>
+
+      <!-- Sky Panel (z 6) -->
+      <div class="sky-panel" id="sky-panel">
+        <img class="sky-plate" id="sky-plate" src="" alt="Dawn sky">
+        <video class="sky-video" id="sky-video" muted loop playsinline preload="auto"></video>
+        <div class="sky-veil"></div>
+
+        <div class="sky-camera" id="sky-camera"></div>
+
+        <div class="sky-words-tl" id="sky-words-tl">
+          <span class="sky-word grey">Not</span>
+          <span class="sky-word grey">just</span>
+          <span class="sky-word">visuals</span>
+        </div>
+
+        <div class="sky-words-br" id="sky-words-br">
+          <span class="sky-word grey">Real</span>
+          <span class="sky-word">products</span>
+          <span class="sky-word grey">that</span>
+          <span class="sky-word">run</span>
+        </div>
+      </div>
+
+      <!-- Blackout Layer (z 8) -->
+      <div class="blackout-layer" id="blackout-layer"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       3. SECTION: #manifesto (950vh)
+       ========================================================================= -->
+  <section id="manifesto">
+    <div class="manifesto-sticky-stage" id="manifesto-stage">
+      <div class="manifesto-track" id="manifesto-track">
+        <!-- 1. Intro block -->
+        <div class="manifesto-item manifesto-intro" id="m-item-1">
+          <span class="manifesto-small-label sticker-pop" style="background:#7aa4ff; color:#0b0c0e; top:-0.95em; left:0; --rest-rot:-6deg;">motion studio</span>
+          <span class="manifesto-small-label sticker-pop" style="background:#eef0f3; color:#0b0c0e; top:-1.1em; left:3.4em; --rest-rot:-4deg;">since the tide turned</span>
+          <div>
+            <span class="manifesto-word grey" data-text="Designing"></span>
+            <span class="manifesto-word" data-text="motion"></span>
+          </div>
+          <div>
+            <span class="manifesto-word" data-text="that"></span>
+            <span class="manifesto-word" data-text="moves"></span>
+            <span class="manifesto-word grey" data-text="people."></span>
+          </div>
+          <span class="manifesto-small-label sticker-pop" style="background:#3d7bff; color:#ffffff; bottom:-1em; left:0.6em; --rest-rot:4deg;">coast to coast</span>
+        </div>
+
+        <!-- 2. Conch shell object (1.25em, -12°) -->
+        <div class="manifesto-item" id="m-item-2">
+          <span class="sprite-conch sticker-pop" style="--rest-rot:-12deg;"></span>
+        </div>
+
+        <!-- 3. Crafting -->
+        <div class="manifesto-item" id="m-item-3">
+          <span class="manifesto-word grey" data-text="Crafting"></span>
+        </div>
+
+        <!-- 4. Vertical stack: amber tidal over and immersive -->
+        <div class="manifesto-item" id="m-item-4" style="display:inline-flex; flex-direction:column; gap:0.2em; align-items:flex-start;">
+          <span class="manifesto-big-label sticker-pop" style="background:var(--amber); color:#0b0c0e; --rest-rot:-8deg;">
+            tidal
+            <span class="amber-label-dot"></span>
+          </span>
+          <span class="manifesto-small-label sticker-pop" style="position:relative; background:#8d929b; color:#0b0c0e; --rest-rot:6deg;">and immersive</span>
+        </div>
+
+        <!-- 5. animation experiences. -->
+        <div class="manifesto-item" id="m-item-5">
+          <span class="manifesto-word grey" data-text="animation"></span>
+          <span style="display:inline-block; width:0.25em;"></span>
+          <span class="manifesto-word" data-text="experiences."></span>
+        </div>
+
+        <!-- 6. Sparkle + Pearl -->
+        <div class="manifesto-item" id="m-item-6" style="gap:0.18em;">
+          <span class="sparkle-icon sticker-pop" style="--rest-rot:0deg;">
+            <svg viewBox="0 0 20 20"><path d="M10 0c.8 5.6 3.6 8.6 10 10-6.4 1.4-9.2 4.4-10 10-.8-5.6-3.6-8.6-10-10 6.4-1.4 9.2-4.4 10-10z"/></svg>
+          </span>
+          <span class="sprite-pearl sticker-pop" style="--rest-rot:0deg;"></span>
+        </div>
+
+        <!-- 7. The ocean – is a -->
+        <div class="manifesto-item" id="m-item-7">
+          <span class="manifesto-word" data-text="The"></span>
+          <span style="display:inline-block; width:0.25em;"></span>
+          <span class="manifesto-word" data-text="ocean"></span>
+          <span style="display:inline-block; width:0.25em;"></span>
+          <span class="manifesto-word grey" data-text="–"></span>
+          <span style="display:inline-block; width:0.25em;"></span>
+          <span class="manifesto-word grey" data-text="is"></span>
+          <span style="display:inline-block; width:0.25em;"></span>
+          <span class="manifesto-word grey" data-text="a"></span>
+        </div>
+
+        <!-- 8. Label tidal, conch, pearl, sparkle, label coastal -->
+        <div class="manifesto-item" id="m-item-8" style="gap:0.22em;">
+          <span class="manifesto-big-label sticker-pop" style="background:#7aa4ff; color:#0b0c0e; --rest-rot:-8deg;">tidal</span>
+          <span class="sprite-conch sticker-pop" style="width:1.05em; height:calc(1.05em / 1.066); --rest-rot:10deg;"></span>
+          <span class="sprite-pearl sticker-pop" style="width:0.5em; height:0.5em; --rest-rot:0deg;"></span>
+          <span class="sparkle-icon sticker-pop" style="--rest-rot:0deg;">
+            <svg viewBox="0 0 20 20"><path d="M10 0c.8 5.6 3.6 8.6 10 10-6.4 1.4-9.2 4.4-10 10-.8-5.6-3.6-8.6-10-10 6.4-1.4 9.2-4.4 10-10z"/></svg>
+          </span>
+          <span class="manifesto-big-label sticker-pop" style="background:#eef0f3; color:#0b0c0e; --rest-rot:3deg;">coastal</span>
+        </div>
+
+        <!-- 9. and a, label drift, capsule -->
+        <div class="manifesto-item" id="m-item-9" style="gap:0.25em;">
+          <span class="manifesto-word grey" data-text="and"></span>
+          <span class="manifesto-word grey" data-text="a"></span>
+          <span class="manifesto-big-label sticker-pop" style="background:#3d7bff; color:#ffffff; --rest-rot:-10deg;">drift</span>
+          <span class="sprite-capsule sticker-pop" style="--rest-rot:-8deg;"></span>
+        </div>
+
+        <!-- 10. atelier that brings brands, stories, and experiences to life through art, design, and technology. -->
+        <div class="manifesto-item" id="m-item-10">
+          <span class="manifesto-word" data-text="atelier"></span>
+          <span style="display:inline-block; width:0.25em;"></span>
+          <span class="manifesto-word" data-text="that"></span>
+          <span style="display:inline-block; width:0.25em;"></span>
+          <span class="manifesto-word" data-text="brings"></span>
+          <span style="display:inline-block; width:0.25em;"></span>
+          <span class="manifesto-word" data-text="brands,"></span>
+          <span style="display:inline-block; width:0.25em;"></span>
+          <span class="manifesto-word" data-text="stories,"></span>
+          <span style="display:inline-block; width:0.25em;"></span>
+          <span class="manifesto-word grey" data-text="and"></span>
+          <span style="display:inline-block; width:0.25em;"></span>
+          <span class="manifesto-word" data-text="experiences"></span>
+          <span style="display:inline-block; width:0.25em;"></span>
+          <span class="manifesto-word grey" data-text="to"></span>
+          <span style="display:inline-block; width:0.25em;"></span>
+          <span class="manifesto-word grey" data-text="life"></span>
+          <span style="display:inline-block; width:0.25em;"></span>
+          <span class="manifesto-word grey" data-text="through"></span>
+          <span style="display:inline-block; width:0.25em;"></span>
+          <span class="manifesto-word" data-text="art,"></span>
+          <span style="display:inline-block; width:0.25em;"></span>
+          <span class="manifesto-word" data-text="design,"></span>
+          <span style="display:inline-block; width:0.25em;"></span>
+          <span class="manifesto-word grey" data-text="and"></span>
+          <span style="display:inline-block; width:0.25em;"></span>
+          <span class="manifesto-word" data-text="technology."></span>
+        </div>
+
+        <!-- 11. 30vw spacer -->
+        <div class="manifesto-spacer"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       JAVASCRIPT ARCHITECTURE & SCROLL CHOREOGRAPHY
+       ========================================================================= -->
+  <script>
+    /* =========================================================================
+       1. ASSET DEFINITIONS & PROXY BUILDERS
+       ========================================================================= */
+    const PREFIX = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/';
+
+    function getProxyUrl(filename, width) {
+      const source = PREFIX + filename;
+      return `https://images.higgs.ai/?default=1&output=webp&url=${encodeURIComponent(source)}&w=${width}&q=85`;
+    }
+
+    const ASSETS = {
+      gridA: getProxyUrl('hf_20261118_061436_77e1a13d-60a0-4746-bf7b-53b2365609f5.png', 900),
+      gridB: getProxyUrl('hf_20261118_061435_8a1828bc-a149-44ea-80fd-c4c33eef7407.png', 900),
+      gridC: getProxyUrl('hf_20261118_061433_df51e37b-d8b8-40b1-9830-01ea6c20c83d.png', 900),
+      gridCChip: getProxyUrl('hf_20261118_061433_df51e37b-d8b8-40b1-9830-01ea6c20c83d.png', 300),
+      skyPlate: getProxyUrl('hf_20261118_061434_a222c9d2-715b-44b7-873f-0548d1624211.png', 2400),
+      skyVideo: `${PREFIX}hf_20261118_065029_a6ae2ebb-cd79-41fd-ae60-6b66fdda04ee.mp4`, // direct CloudFront
+      camera: getProxyUrl('hf_20261118_061547_10365665-40d3-4390-944f-7bcb10dc6d4a.png', 1400),
+      stickersPlane: getProxyUrl('hf_20261118_061547_979f8673-f904-4102-90a0-6458bce33bc8.png', 1200),
+      stickersObj: getProxyUrl('hf_20261118_061547_979f8673-f904-4102-90a0-6458bce33bc8.png', 700)
+    };
+
+    /* =========================================================================
+       2. SCALING SYSTEM (COMPUTED ON LOAD & RESIZE)
+       ========================================================================= */
+    let W = window.innerWidth;
+    let H = window.innerHeight;
+    let isMobile = (W < 820 && W < H * 1.1);
+    let u = 1;
+    let edge = 32;
+    let hfs = 96;
+    let ic = 60;
+    let pfs = 44;
+    let sfs = 56;
+    let mfs = 72;
+    let camw = 260;
+    let cw = 218;
+    const HEADER_H = 84;
+
+    function updateScaling() {
+      W = window.innerWidth;
+      H = window.innerHeight;
+      isMobile = (W < 820 && W < H * 1.1);
+
+      u = Math.min(W / 1440, H / 800);
+      edge = Math.max(20, W * 0.036);
+      hfs = isMobile ? Math.min(W * 0.12, H * 0.09) : Math.min(W * 0.074, H * 0.135);
+      ic = hfs * 0.62;
+      pfs = isMobile ? Math.min(W * 0.085, 40) : Math.min(W * 0.0335, H * 0.062);
+      sfs = isMobile ? Math.min(W * 0.09, 44) : Math.min(W * 0.042, H * 0.078);
+      mfs = isMobile ? Math.min(W * 0.11, H * 0.075) : Math.min(W * 0.05, H * 0.1);
+      camw = isMobile ? Math.min(W * 0.62, H * 0.34) : Math.min(W * 0.19, H * 0.36);
+      cw = isMobile ? Math.min(W * 0.30, H * 0.20) : Math.min(W / 1440, H / 780) * 218;
+
+      const r = document.documentElement.style;
+      r.setProperty('--u', `${u}px`);
+      r.setProperty('--edge', `${edge}px`);
+      r.setProperty('--hfs', `${hfs}px`);
+      r.setProperty('--ic', `${ic}px`);
+      r.setProperty('--pfs', `${pfs}px`);
+      r.setProperty('--sfs', `${sfs}px`);
+      r.setProperty('--mfs', `${mfs}px`);
+      r.setProperty('--camw', `${camw}px`);
+      r.setProperty('--cw', `${cw}px`);
+    }
+
+    /* =========================================================================
+       3. PIXEL ICONS & HEADLINE GENERATION
+       ========================================================================= */
+    const PIXEL_DATA = {
+      plane: [
+        "........k",
+        "......kkb",
+        "....kkwkb",
+        "..kkwwkb.",
+        "kkwwwkbb.",
+        "..kkkbb..",
+        "....kb...",
+        "....k....",
+        "........."
+      ],
+      shell: [
+        "...kkk...",
+        "..kbwbk..",
+        ".kbwbwbk.",
+        "kbwbwbwbk",
+        "kwbwbwbwk",
+        ".kbwbwbk.",
+        "..kbbbk..",
+        "...kkk...",
+        "........."
+      ],
+      boat: [
+        "....k....",
+        "....kb...",
+        "....kbb..",
+        "...wkbbb.",
+        "..wwkbbb.",
+        "....k....",
+        "kkkkkkkkk",
+        ".kpppppk.",
+        "..kkkkk.."
+      ],
+      lighthouse: [
+        "...kkk...",
+        "..kbbbk..",
+        "...kwk...",
+        "...kbk...",
+        "...kwk...",
+        "...kbk...",
+        "..kwwwk..",
+        "..kbbbk..",
+        ".kkkkkkk."
+      ],
+      fish: [
+        ".........",
+        "...kkk..k",
+        "..kbbbkkk",
+        ".kbwbbbbk",
+        "kbbbbbkkk",
+        ".kbbbbk.k",
+        "..kkkk...",
+        ".........",
+        "........."
+      ],
+      wave: [
+        ".........",
+        "...kkk...",
+        "..kbbbk..",
+        ".kbwwbbk.",
+        "kbw..kbbk",
+        "kb....kbk",
+        "bbbbbbbbb",
+        "kkkkkkkkk",
+        "........."
+      ],
+      sun: [
+        "....p....",
+        ".p..k..p.",
+        "...kpk...",
+        "..kpppk..",
+        "pkpppppkp",
+        "..kpppk..",
+        "...kpk...",
+        ".p..k..p.",
+        "....p...."
+      ]
+    };
+
+    const PIXEL_COLORS = {
+      'k': '#eef0f3',
+      'b': '#3d7bff',
+      'w': '#ffffff',
+      'p': '#7aa4ff'
+    };
+
+    function createPixelIconSvg(name) {
+      const rows = PIXEL_DATA[name];
+      if (!rows) return '';
+      let rects = '';
+      for (let r = 0; r < 9; r++) {
+        for (let c = 0; c < 9; c++) {
+          const ch = rows[r][c];
+          if (ch !== '.') {
+            const fill = PIXEL_COLORS[ch];
+            rects += `<rect x="${c}" y="${r}" width="1.02" height="1.02" fill="${fill}"/>`;
+          }
+        }
+      }
+      return `<svg viewBox="0 0 9 9" shape-rendering="crispEdges">${rects}</svg>`;
+    }
+
+    const ICON_KEYS = ['plane', 'shell', 'boat', 'lighthouse', 'fish', 'wave', 'sun'];
+    const TARGET_TEXT = "Tides in Motion";
+    const TOTAL_LETTERS = TARGET_TEXT.length; // 15
+
+    function initHeroHeadline() {
+      const wordRow = document.getElementById('word-row');
+      const iconLayer = document.getElementById('icon-layer');
+      wordRow.innerHTML = '';
+      iconLayer.innerHTML = '';
+
+      // Create 15 character spans
+      for (let i = 0; i < TOTAL_LETTERS; i++) {
+        const span = document.createElement('span');
+        const ch = TARGET_TEXT[i];
+        if (ch === ' ') {
+          span.className = 'char-span space';
+          span.innerHTML = '&nbsp;';
+        } else {
+          span.className = 'char-span';
+          span.textContent = ch;
+        }
+        span.id = `char-${i}`;
+        wordRow.appendChild(span);
+      }
+
+      // Create 7 pixel icons
+      ICON_KEYS.forEach((key, j) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'pixel-icon-wrap';
+        wrap.id = `pixel-icon-${j}`;
+        wrap.innerHTML = createPixelIconSvg(key);
+        iconLayer.appendChild(wrap);
+      });
+
+      // Sprite background for paper plane
+      const plane = document.getElementById('paper-plane');
+      plane.style.backgroundImage = `url("${ASSETS.stickersPlane}")`;
+    }
+
+    /* =========================================================================
+       4. THE 12 CARDS SYSTEM
+       ========================================================================= */
+    const CARD_GRID_DEFS = [
+      { grid: 'gridB', pos: '100% 100%' }, // 0: B-BR (lavender dawn sea)
+      { grid: 'gridA', pos: '100% 0%' },   // 1: A-TR (shell on lavender)
+      { grid: 'gridA', pos: '0% 100%' },   // 2: A-BL (harbour)
+      { grid: 'gridA', pos: '100% 100%' }, // 3: A-BR (beach surf)
+      { grid: 'gridB', pos: '0% 0%' },     // 4: B-TL (pink lighthouse)
+      { grid: 'gridB', pos: '100% 0%' },   // 5: B-TR (crashing wave)
+      { grid: 'gridC', pos: '100% 0%' },   // 6: C-TR (sailboat)
+      { grid: 'gridC', pos: '0% 0%' },     // 7: C-TL (shell on sand)
+      { grid: 'gridB', pos: '0% 100%' },   // 8: B-BL (surfer barrel)
+      { grid: 'gridA', pos: '0% 0%' },     // 9: A-TL (sunset lighthouse)
+      { grid: 'gridC', pos: '0% 100%' },   // 10: C-BL (slate sea)
+      { grid: 'gridC', pos: '100% 100%' }  // 11: C-BR (shallows)
+    ];
+
+    const cardsState = [];
+
+    function initCards() {
+      const layer = document.getElementById('cards-layer');
+      layer.innerHTML = '';
+      cardsState.length = 0;
+
+      for (let i = 0; i < 12; i++) {
+        const el = document.createElement('div');
+        el.className = 'card-item';
+        el.id = `card-${i}`;
+
+        const def = CARD_GRID_DEFS[i];
+        el.style.backgroundImage = `url("${ASSETS[def.grid]}")`;
+        el.style.backgroundPosition = def.pos;
+
+        layer.appendChild(el);
+
+        // State tracker for smooth physics and settling gate
+        cardsState.push({
+          el,
+          x: W * 0.5,
+          y: H * 1.4,
+          rot: 0,
+          scale: 1,
+          opacity: 0,
+          tx: W * 0.5,
+          ty: H * 1.4,
+          trot: 0,
+          tscale: 1,
+          topac: 0
+        });
+      }
+    }
+
+    /* Poses Calculation */
+    function getCardFanPose(i) {
+      const R_fan = isMobile ? (W * 1.35) : (1250 * W / 1440);
+      const step = 2 * Math.asin((1.05 * cw) / (2 * R_fan));
+      const theta = (i - 2.5) * step;
+      const cx = isMobile ? (W * 0.5) : (W * 0.55);
+      const cy = H * 0.86 + R_fan;
+      const x = cx + R_fan * Math.sin(theta) - (isMobile ? 0 : W * 0.02);
+      const y = cy - R_fan * Math.cos(theta) + (isMobile ? cw * 0.2 : 0);
+      const rot = theta * (180 / Math.PI);
+      return [x, y, rot, 1, 1];
+    }
+
+    function getCardScatterPose(i) {
+      if (i >= 6) return [W * 0.5, H * 1.4, 0, 1, 0];
+
+      if (!isMobile) {
+        const sc = [
+          [0.08, 0.46, -20],
+          [0.20, 0.86, -12],
+          [0.80, 0.84, 14],
+          [0.38, 1.04, -8],
+          [0.92, 0.42, 16],
+          [0.62, 1.04, 9]
+        ][i];
+        let yf = sc[1];
+        if (H < 500 && yf < 0.1) yf += 0.08;
+        return [sc[0] * W, yf * H, sc[2], 1, 1];
+      } else {
+        const sc = [
+          [0.06, 0.60, -20],
+          [0.45, 0.66, 12],
+          [0.94, 0.60, 16],
+          [0.22, 0.93, -14],
+          [0.72, 0.96, 9],
+          [0.50, 1.30, 0]
+        ][i];
+        return [sc[0] * W, sc[1] * H, sc[2], 1, 1];
+      }
+    }
+
+    function getCardPilePose(i) {
+      const x = W * 0.5 + ((i % 3) - 1) * cw * 0.08;
+      const y = H * 0.62 + (((i * 7) % 5) - 2) * cw * 0.04;
+      const rot = (i % 2 === 0 ? 1 : -1) * (4 + i * 1.3);
+      return [x, y, rot, 1, 1];
+    }
+
+    function getCardWheelPose(i, wheelProgress) {
+      const R_wheel = isMobile ? (W * 1.2) : (900 * W / 1440);
+      const step = 2 * Math.asin((1.05 * cw) / (2 * R_wheel));
+      const rotSlots = -3 * wheelProgress;
+      const slot = ((i + rotSlots) % 12 + 12) % 12 - 5.5;
+      const angle = slot * step;
+      const cx = W * 0.5;
+      const cy = isMobile ? (H * 0.76 + R_wheel) : (H * 0.82 + R_wheel);
+      const x = cx + R_wheel * Math.sin(angle);
+      const y = cy - R_wheel * Math.cos(angle);
+      const rot = angle * (180 / Math.PI);
+      const visible = Math.abs(rot) < 62;
+      return [x, y, rot, 1, visible ? 1 : 0];
+    }
+
+    /* Interpolate Poses */
+    function lerp(a, b, t) {
+      return a + (b - a) * t;
+    }
+
+    function cubicInOut(t) {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    function eGlide(t) {
+      // Approximation of cubic-bezier(.25,.75,.2,1)
+      return t < 0.5 
+        ? 2 * t * t * (1.5 - t)
+        : 1 - Math.pow(1 - t, 2.5);
+    }
+
+    function calculateTargetCardPose(i, p) {
+      // p in 0 -> 1 over story section
+      if (p < 0.004) {
+        return i < 6 ? getCardFanPose(i) : [W * 0.5, H * 1.4, 0, 1, 0];
+      } else if (p < 0.085) {
+        // Fan -> Scatter (eInOut)
+        const t = cubicInOut((p - 0.004) / (0.085 - 0.004));
+        const p1 = i < 6 ? getCardFanPose(i) : [W * 0.5, H * 1.4, 0, 1, 0];
+        const p2 = getCardScatterPose(i);
+        return [
+          lerp(p1[0], p2[0], t),
+          lerp(p1[1], p2[1], t),
+          lerp(p1[2], p2[2], t),
+          1,
+          i < 6 ? 1 : 0
+        ];
+      } else if (p < 0.21) {
+        // Hold scatter
+        return getCardScatterPose(i);
+      } else if (p < 0.31) {
+        // Scatter -> Pile (eInOut)
+        const t = cubicInOut((p - 0.21) / (0.31 - 0.21));
+        const p1 = i < 6 ? getCardScatterPose(i) : [W * 0.5, H * 1.4, 0, 1, 0];
+        const p2 = getCardPilePose(i);
+        const opac = i < 6 ? 1 : t;
+        return [
+          lerp(p1[0], p2[0], t),
+          lerp(p1[1], p2[1], t),
+          lerp(p1[2], p2[2], t),
+          1,
+          opac
+        ];
+      } else if (p < 0.41) {
+        // Pile -> Wheel (eGlide)
+        const t = eGlide((p - 0.31) / (0.41 - 0.31));
+        const p1 = getCardPilePose(i);
+        const p2 = getCardWheelPose(i, 0);
+        return [
+          lerp(p1[0], p2[0], t),
+          lerp(p1[1], p2[1], t),
+          lerp(p1[2], p2[2], t),
+          1,
+          lerp(p1[4], p2[4], t)
+        ];
+      } else if (p < 0.57) {
+        // Wheel turns 3 slots right to left (eInOut)
+        const t = cubicInOut((p - 0.41) / (0.57 - 0.41));
+        return getCardWheelPose(i, t);
+      } else {
+        // Wheel at rest
+        return getCardWheelPose(i, 1);
+      }
+    }
+
+    /* =========================================================================
+       5. CATMULL-ROM SPLINE & LOAD SEQUENCE
+       ========================================================================= */
+    const PLANE_POINTS = [
+      { t: 0.33, x: -3,   y: 73 },
+      { t: 0.45, x: 4,    y: 71 },
+      { t: 0.60, x: 13,   y: 65 },
+      { t: 0.70, x: 22,   y: 55 },
+      { t: 0.80, x: 31,   y: 44 },
+      { t: 0.87, x: 32.5, y: 47.5 },
+      { t: 0.93, x: 26,   y: 48 },
+      { t: 1.00, x: 21.5, y: 45 },
+      { t: 1.07, x: 22.5, y: 51.5 },
+      { t: 1.15, x: 27,   y: 52 },
+      { t: 1.27, x: 40,   y: 41 } // dynamically adjusted to icon slot 0
+    ];
+
+    function evalCatmullRom(p0, p1, p2, p3, t) {
+      const t2 = t * t;
+      const t3 = t2 * t;
+      return 0.5 * (
+        (2 * p1) +
+        (-p0 + p2) * t +
+        (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 +
+        (-p0 + 3 * p1 - 3 * p2 + p3) * t3
+      );
+    }
+
+    function getSplinePos(normT) {
+      const pts = PLANE_POINTS;
+      const n = pts.length - 1;
+      const globalT = normT * n;
+      const idx = Math.min(Math.floor(globalT), n - 1);
+      const localT = globalT - idx;
+
+      const p0 = pts[Math.max(0, idx - 1)];
+      const p1 = pts[idx];
+      const p2 = pts[Math.min(n, idx + 1)];
+      const p3 = pts[Math.min(n, idx + 2)];
+
+      const x = evalCatmullRom(p0.x, p1.x, p2.x, p3.x, localT);
+      const y = evalCatmullRom(p0.y, p1.y, p2.y, p3.y, localT);
+
+      // Tangent for angle
+      const eps = 0.02;
+      const tNext = Math.min(1, localT + eps);
+      const xNext = evalCatmullRom(p0.x, p1.x, p2.x, p3.x, tNext);
+      const yNext = evalCatmullRom(p0.y, p1.y, p2.y, p3.y, tNext);
+      const angleDeg = Math.atan2((yNext - y) * H, (xNext - x) * W) * (180 / Math.PI) + 18;
+
+      return { x, y, angleDeg };
+    }
+
+    let loadStartTime = performance.now();
+    const heroCardRiseOrder = [5, 2, 0, 1, 3, 4];
+    const heroCardRiseTimes = [0.53, 0.60, 0.63, 0.70, 0.80, 0.86];
+
+    /* =========================================================================
+       6. SKY PANEL, KLING VIDEO & CAMERA ZOOM
+       ========================================================================= */
+    let skyProgress = 0;
+    let skyVideoPlaying = false;
+    let skyWordsRevealed = false;
+    let processWordsRevealed = false;
+
+    function initSkyMedia() {
+      const plate = document.getElementById('sky-plate');
+      const video = document.getElementById('sky-video');
+      plate.src = ASSETS.skyPlate;
+      video.src = ASSETS.skyVideo;
+      video.playbackRate = 0.6;
+      video.muted = true;
+      video.loop = true;
+
+      // Chip image
+      const chip = document.getElementById('process-chip');
+      chip.style.backgroundImage = `url("${ASSETS.gridCChip}")`;
+
+      // Camera background image
+      const cam = document.getElementById('sky-camera');
+      cam.style.backgroundImage = `url("${ASSETS.camera}")`;
+
+      // Sticker objects
+      document.querySelectorAll('.sprite-conch, .sprite-pearl, .sprite-capsule').forEach(el => {
+        el.style.backgroundImage = `url("${ASSETS.stickersObj}")`;
+      });
+    }
+
+    /* =========================================================================
+       7. SMOOTH SCROLLING ENGINE (DESKTOP)
+       ========================================================================= */
+    let realScrollY = window.scrollY;
+    let targetScrollY = window.scrollY;
+    let smoothedScrollY = window.scrollY;
+    let lastWheelTime = 0;
+    const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+
+    window.addEventListener('wheel', (e) => {
+      if (!isFinePointer) return;
+      e.preventDefault();
+      lastWheelTime = performance.now();
+      const delta = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY;
+      const maxScroll = document.documentElement.scrollHeight - H;
+      targetScrollY = Math.max(0, Math.min(maxScroll, targetScrollY + delta * 0.75));
+    }, { passive: false });
+
+    window.addEventListener('scroll', () => {
+      realScrollY = window.scrollY;
+      if (!isFinePointer || (performance.now() - lastWheelTime > 250)) {
+        targetScrollY = realScrollY;
+      }
+    }, { passive: true });
+
+    /* =========================================================================
+       8. MAIN RENDER LOOP (120 FPS OPTIMIZED)
+       ========================================================================= */
+    let lastFrameTime = performance.now();
+
+    function renderLoop(time) {
+      requestAnimationFrame(renderLoop);
+
+      const dt = Math.min(0.05, (time - lastFrameTime) / 1000);
+      lastFrameTime = time;
+
+      const tSec = (time - loadStartTime) / 1000;
+
+      // 1. Smooth scroll interpolation
+      if (isFinePointer) {
+        const kScroll = 1 - Math.pow(1 - 0.06, dt / 0.01667);
+        smoothedScrollY += (targetScrollY - smoothedScrollY) * kScroll;
+        if (Math.abs(smoothedScrollY - realScrollY) > 0.5) {
+          window.scrollTo(0, smoothedScrollY);
+        }
+      } else {
+        smoothedScrollY = realScrollY;
+      }
+
+      // Compact header transition
+      const header = document.getElementById('header');
+      if (smoothedScrollY > 40) header.classList.add('scrolled');
+      else header.classList.remove('scrolled');
+
+      // 2. Story Section Progress
+      const storyEl = document.getElementById('story');
+      const storyTop = storyEl.offsetTop;
+      const storyHeight = storyEl.offsetHeight;
+      const p = Math.max(0, Math.min(1, (smoothedScrollY - storyTop) / (storyHeight - H)));
+
+      // 3. Hero Headline Entrance & Morph (tSec: 0 -> 5.5s)
+      const planeEl = document.getElementById('paper-plane');
+      const icon0El = document.getElementById('pixel-icon-0');
+
+      if (tSec < 1.4 && icon0El) {
+        const icon0Rect = icon0El.getBoundingClientRect();
+        PLANE_POINTS[PLANE_POINTS.length - 1].x = (icon0Rect.left + icon0Rect.width * 0.5) / W * 100;
+        PLANE_POINTS[PLANE_POINTS.length - 1].y = (icon0Rect.top + icon0Rect.height * 0.5) / H * 100;
+      }
+
+      // Paper plane flight: 0.33 to 1.27s
+      if (tSec >= 0.33 && tSec <= 1.33) {
+        planeEl.style.opacity = '1';
+        if (tSec <= 1.27) {
+          const normFlight = (tSec - 0.33) / (1.27 - 0.33);
+          const spline = getSplinePos(normFlight);
+          planeEl.style.left = `${spline.x}vw`;
+          planeEl.style.top = `${spline.y}vh`;
+          planeEl.style.transform = `translate(-50%, -50%) rotate(${spline.angleDeg}deg) scale(1)`;
+        } else {
+          // 1.27 - 1.33s: shrinks to 0.6 and fades
+          const shrinkProg = (tSec - 1.27) / 0.06;
+          planeEl.style.transform = `translate(-50%, -50%) scale(${1 - shrinkProg * 0.4})`;
+          planeEl.style.opacity = `${1 - shrinkProg}`;
+        }
+      } else {
+        planeEl.style.opacity = '0';
+      }
+
+      // Pixel icons pop in: 1.27 + (0.03 + j*0.07)s
+      for (let j = 0; j < 7; j++) {
+        const iconWrap = document.getElementById(`pixel-icon-${j}`);
+        if (!iconWrap) continue;
+
+        const popTime = j === 0 ? 1.27 : (1.27 + 0.03 + j * 0.07);
+        if (tSec >= popTime) {
+          const popProg = Math.min(1, (tSec - popTime) / 0.32);
+          // back-out overshoot 1.15
+          const s = popProg < 1 ? (1 + 1.15 * Math.pow(popProg - 1, 3) + (popProg - 1) * 2) : 1;
+          const clampedScale = Math.max(0, Math.min(1.15, s));
+          iconWrap.style.transform = `scale(${popProg >= 1 ? 1 : clampedScale})`;
+          iconWrap.style.opacity = `${Math.min(1, popProg * 2)}`;
+        }
+      }
+
+      // Icon-to-letter morph: 1.9s to ~5.2s (0.22s per step)
+      if (tSec >= 1.9) {
+        const morphTime = tSec - 1.9;
+        const currentStep = Math.min(TOTAL_LETTERS - 1, Math.floor(morphTime / 0.22));
+        const stepProgress = Math.min(1, (morphTime - currentStep * 0.22) / 0.22);
+
+        // Wipe letters in
+        for (let i = 0; i < TOTAL_LETTERS; i++) {
+          const charSpan = document.getElementById(`char-${i}`);
+          if (!charSpan) continue;
+
+          if (i < currentStep) {
+            charSpan.style.clipPath = 'inset(0 0% 0 0)';
+          } else if (i === currentStep) {
+            const letterWipe = Math.max(0, Math.min(1, (stepProgress - 0.32) / (0.90 - 0.32)));
+            charSpan.style.clipPath = `inset(0 ${(1 - letterWipe) * 100}% 0 0)`;
+          } else {
+            charSpan.style.clipPath = 'inset(0 100% 0 0)';
+          }
+        }
+
+        // Remaining icons count: ceil(7 * lettersLeft / 13)
+        const lettersLeft = TOTAL_LETTERS - (currentStep + 1);
+        const iconsLeftCount = Math.max(0, Math.min(7, Math.ceil(7 * lettersLeft / 13)));
+
+        // Squash leftmost consumed icon
+        const consumedIndex = 7 - iconsLeftCount;
+        for (let j = 0; j < 7; j++) {
+          const iconWrap = document.getElementById(`pixel-icon-${j}`);
+          if (!iconWrap) continue;
+
+          if (j < consumedIndex) {
+            iconWrap.style.display = 'none';
+          } else if (j === consumedIndex) {
+            iconWrap.style.display = 'inline-flex';
+            if (stepProgress < 0.45) {
+              const p1 = stepProgress / 0.45;
+              const sy = lerp(1, 0.16, p1);
+              const sx = lerp(1, 1.25, p1);
+              const r = lerp(0, -28, p1);
+              iconWrap.style.transform = `scale(${sx}, ${sy}) rotate(${r}deg)`;
+              iconWrap.style.filter = `brightness(${1 - p1 * 0.5})`;
+              iconWrap.style.opacity = '1';
+            } else {
+              const p2 = (stepProgress - 0.45) / 0.55;
+              const r = lerp(-28, -90, p2);
+              iconWrap.style.transform = `scale(1.25, 0.16) rotate(${r}deg)`;
+              iconWrap.style.filter = 'brightness(0)';
+              iconWrap.style.opacity = `${1 - p2}`;
+            }
+          } else {
+            iconWrap.style.display = 'inline-flex';
+            iconWrap.style.transform = 'scale(1)';
+            iconWrap.style.filter = 'none';
+            iconWrap.style.opacity = '1';
+          }
+        }
+      }
+
+      // Hero headline scroll-away fade: p = 0 to 0.06
+      const headlineHolder = document.getElementById('hero-headline-holder');
+      const startFadeTop = HEADER_H + 1.9 * hfs;
+      const endFadeTop = HEADER_H + 0.55 * hfs;
+      const currHeadlineTop = H * 0.41 - smoothedScrollY;
+
+      if (currHeadlineTop <= startFadeTop) {
+        const fadeP = Math.max(0, Math.min(1, (currHeadlineTop - endFadeTop) / (startFadeTop - endFadeTop)));
+        headlineHolder.style.opacity = `${fadeP}`;
+      } else {
+        headlineHolder.style.opacity = '1';
+      }
+
+      // 4 & 5. Hero Cards Rise Animation & Scroll Poses
+      if (p < 0.004) {
+        for (let k = 0; k < 6; k++) {
+          const cIdx = heroCardRiseOrder[k];
+          const riseStart = heroCardRiseTimes[k];
+          const cObj = cardsState[cIdx];
+          if (!cObj) continue;
+
+          const fanTarget = getCardFanPose(cIdx);
+          cObj.tx = fanTarget[0];
+          cObj.ty = fanTarget[1];
+          cObj.trot = fanTarget[2];
+          cObj.tscale = 1;
+          cObj.topac = 1;
+
+          if (tSec < riseStart) {
+            cObj.opacity = 0;
+            cObj.y = H + cw * 1.2;
+            cObj.x = fanTarget[0];
+            cObj.rot = 8;
+          } else if (tSec < riseStart + 0.7) {
+            const riseProg = Math.min(1, (tSec - riseStart) / 0.7);
+            const startY = H + cw * 1.2;
+            const startRot = 8;
+
+            // standard back-out overshoot c1 = 1.15
+            const c1 = 1.15;
+            const c3 = c1 + 1;
+            const eased = 1 + c3 * Math.pow(riseProg - 1, 3) + c1 * Math.pow(riseProg - 1, 2);
+            cObj.x = fanTarget[0];
+            cObj.y = lerp(startY, fanTarget[1], eased);
+            cObj.rot = lerp(startRot, fanTarget[2], riseProg);
+            cObj.scale = 1;
+            cObj.opacity = Math.min(1, riseProg * 3);
+          } else {
+            // Settled in fan arc
+            cObj.x = fanTarget[0];
+            cObj.y = fanTarget[1];
+            cObj.rot = fanTarget[2];
+            cObj.scale = 1;
+            cObj.opacity = 1;
+          }
+
+          cObj.el.style.transform = `translate3d(${cObj.x}px, ${cObj.y}px, 0) rotate(${cObj.rot}deg) scale(${cObj.scale})`;
+          cObj.el.style.opacity = `${cObj.opacity}`;
+        }
+
+        // Cards 6-11 remain hidden during hero fan stage
+        for (let i = 6; i < 12; i++) {
+          const cObj = cardsState[i];
+          if (cObj) {
+            cObj.opacity = 0;
+            cObj.topac = 0;
+            cObj.el.style.opacity = '0';
+          }
+        }
+      } else {
+        // p >= 0.004: All 12 cards active with target poses and inertia
+        for (let i = 0; i < 12; i++) {
+          const cObj = cardsState[i];
+          const target = calculateTargetCardPose(i, p);
+
+          cObj.tx = target[0];
+          cObj.ty = target[1];
+          cObj.trot = target[2];
+          cObj.tscale = target[3];
+          cObj.topac = target[4];
+
+          // Per-card inertia: w = 0.055 + (i % 4) * 0.008
+          const wCard = 0.055 + (i % 4) * 0.008;
+          const kCard = 1 - Math.pow(1 - wCard, dt / 0.01667);
+          cObj.x += (cObj.tx - cObj.x) * kCard;
+          cObj.y += (cObj.ty - cObj.y) * kCard;
+          cObj.rot += (cObj.trot - cObj.rot) * kCard;
+          cObj.scale += (cObj.tscale - cObj.scale) * kCard;
+          cObj.opacity += (cObj.topac - cObj.opacity) * kCard;
+
+          cObj.el.style.transform = `translate3d(${cObj.x}px, ${cObj.y}px, 0) rotate(${cObj.rot}deg) scale(${cObj.scale})`;
+          cObj.el.style.opacity = `${cObj.opacity}`;
+        }
+      }
+
+      // 6. Process Block Fade & Word Reveal
+      const procBlock = document.getElementById('process-block');
+      if (p < 0.05) {
+        procBlock.style.opacity = '0';
+        procBlock.style.pointerEvents = 'none';
+        if (processWordsRevealed) {
+          processWordsRevealed = false;
+          document.querySelectorAll('.process-word, .process-subline, .process-btn').forEach(el => el.classList.remove('revealed'));
+        }
+      } else if (p <= 0.075) {
+        const procP = (p - 0.05) / 0.025;
+        procBlock.style.opacity = `${procP}`;
+        procBlock.style.pointerEvents = 'auto';
+      } else {
+        procBlock.style.opacity = '1';
+        procBlock.style.pointerEvents = 'auto';
+
+        if (p > 0.078 && !processWordsRevealed) {
+          processWordsRevealed = true;
+          // Staggered word reveals (i * 0.11s)
+          document.querySelectorAll('.process-word').forEach((w, wi) => {
+            setTimeout(() => w.classList.add('revealed'), wi * 110);
+          });
+          setTimeout(() => document.getElementById('process-subline').classList.add('revealed'), 700);
+          setTimeout(() => document.getElementById('process-btn').classList.add('revealed'), 850);
+        }
+      }
+
+      // 7. Gated Sky Panel & Camera Zoom
+      const isWheelFinished = (p >= 0.57);
+      const allCardsSettled = cardsState.every(c => Math.abs(c.x - c.tx) < 3 && Math.abs(c.y - c.ty) < 3 && Math.abs(c.rot - c.trot) < 1);
+
+      let targetSky = 0;
+      if (p >= 0.62 && isWheelFinished && allCardsSettled) {
+        targetSky = Math.min(1, (p - 0.62) / (0.74 - 0.62));
+      }
+
+      // Frame-rate independent glide (weight 0.09)
+      const kSky = 1 - Math.pow(1 - 0.09, dt / 0.01667);
+      skyProgress += (targetSky - skyProgress) * kSky;
+
+      const skyPanel = document.getElementById('sky-panel');
+      const skyVideo = document.getElementById('sky-video');
+      const skyPlate = document.getElementById('sky-plate');
+      const cameraEl = document.getElementById('sky-camera');
+      const blackoutEl = document.getElementById('blackout-layer');
+
+      if (skyProgress > 0.001) {
+        skyPanel.style.display = 'block';
+
+        // Play video
+        if (!skyVideoPlaying) {
+          skyVideoPlaying = true;
+          skyVideo.play().catch(() => {});
+          setTimeout(() => { skyVideo.style.opacity = '0.78'; }, 50);
+        }
+
+        // Clip-path inset growth from rounded center window to full bleed
+        const eSky = cubicInOut(skyProgress);
+
+        const startTop = isMobile ? 36 : 28;
+        const startBottom = isMobile ? 48 : 52;
+        const startLeft = isMobile ? 29 : 41.5;
+        const startRight = isMobile ? 29 : 41.5;
+        const startRad = 14;
+
+        const currTop = (1 - eSky) * startTop;
+        const currBottom = (1 - eSky) * startBottom;
+        const currLeft = (1 - eSky) * startLeft;
+        const currRight = (1 - eSky) * startRight;
+        const currRad = (1 - eSky) * startRad;
+
+        skyPanel.style.clipPath = `inset(${currTop}% ${currRight}% ${currBottom}% ${currLeft}% round ${currRad}px)`;
+
+        // Sky plate and video scale 1.18 -> 1
+        const skyScale = lerp(1.18, 1, eSky);
+        skyPlate.style.transform = `scale(${skyScale})`;
+        skyVideo.style.transform = `scale(${skyScale})`;
+
+        // Camera scale 0.5 -> 1 with panel
+        let camScale = lerp(0.5, 1, eSky);
+        let camYaw = 0;
+        let camBob = 0;
+
+        // p = 0.74 -> 0.88: Camera yaws -10° to +10°, bobs ±6px
+        if (p >= 0.74 && p <= 0.88) {
+          const yawP = (p - 0.74) / 0.14;
+          camYaw = lerp(-10, 10, yawP);
+          camBob = Math.sin(tSec * 1.6) * 6;
+          cameraEl.style.transform = `perspective(900px) rotateY(${camYaw}deg) translateY(${camBob}px) scale(${camScale})`;
+        } else if (p > 0.88) {
+          // p = 0.88 -> 0.97: Camera zooms into its lens: scale 1 + q^2 * 28
+          const qP = Math.min(1, (p - 0.88) / 0.09);
+          const q = Math.pow(qP, 1.6) * (skyProgress >= 0.9 ? 1 : 0);
+          camScale = 1 + q * q * 28;
+          camYaw = 10;
+          cameraEl.style.transform = `perspective(900px) rotateY(${camYaw}deg) scale(${camScale})`;
+
+          // Blackout fades in over q .45 -> .85
+          const blackP = Math.max(0, Math.min(1, (q - 0.45) / (0.85 - 0.45)));
+          blackoutEl.style.opacity = `${blackP}`;
+        } else {
+          cameraEl.style.transform = `perspective(900px) rotateY(${camYaw}deg) translateY(${camBob}px) scale(${camScale})`;
+          blackoutEl.style.opacity = '0';
+        }
+
+        // Sky words reveal once panel is full
+        if (skyProgress >= 0.98 && !skyWordsRevealed) {
+          skyWordsRevealed = true;
+          // "Not" (0), "just" (120), "visuals" (240)
+          const tlWords = document.getElementById('sky-words-tl').querySelectorAll('.sky-word');
+          tlWords.forEach((w, wi) => setTimeout(() => w.classList.add('revealed'), wi * 120));
+
+          // "Real" (450), "products" (570), "that" (690), "run" (810)
+          const brWords = document.getElementById('sky-words-br').querySelectorAll('.sky-word');
+          brWords.forEach((w, wi) => setTimeout(() => w.classList.add('revealed'), 450 + wi * 120));
+        }
+      } else {
+        skyPanel.style.display = 'none';
+        if (skyVideoPlaying) {
+          skyVideoPlaying = false;
+          skyVideo.pause();
+          skyVideo.style.opacity = '0';
+        }
+        skyWordsRevealed = false;
+        document.querySelectorAll('.sky-word').forEach(w => w.classList.remove('revealed'));
+      }
+
+      // 8. Manifesto Horizontal Scroll & Item Reveals
+      const manifestoEl = document.getElementById('manifesto');
+      const manifestoTop = manifestoEl.offsetTop;
+      const manifestoHeight = manifestoEl.offsetHeight;
+      const mp = Math.max(0, Math.min(1, (smoothedScrollY - manifestoTop) / (manifestoHeight - H)));
+
+      const track = document.getElementById('manifesto-track');
+      const trackWidth = track.scrollWidth;
+      const startX = isMobile ? (W * 0.08) : (W * 0.06);
+      const endX = -(trackWidth - W * 0.9);
+      const currentTrackX = lerp(startX, endX, mp);
+
+      track.style.transform = `translate3d(${currentTrackX}px, -50%, 0)`;
+
+      // Item reveal trigger: left edge passes W * 0.86 (mobile 0.92) and section within 20%
+      const inManifestoRange = smoothedScrollY >= manifestoTop - H * 0.2 && smoothedScrollY <= manifestoTop + manifestoHeight;
+      const thresholdX = W * (isMobile ? 0.92 : 0.86);
+
+      if (inManifestoRange) {
+        document.querySelectorAll('.manifesto-item').forEach(item => {
+          const rect = item.getBoundingClientRect();
+          if (rect.left < thresholdX && !item._revealed) {
+            item._revealed = true;
+
+            // Animate characters in words
+            const chars = item.querySelectorAll('.manifesto-char');
+            chars.forEach((ch, ci) => {
+              setTimeout(() => ch.classList.add('revealed'), ci * 35);
+            });
+
+            // Animate stickers & 3D objects with 120ms delay
+            const stickers = item.querySelectorAll('.sticker-pop');
+            stickers.forEach(st => {
+              setTimeout(() => st.classList.add('revealed'), 120);
+            });
+          }
+        });
+      }
+    }
+
+    /* =========================================================================
+       9. MANIFESTO TEXT PREPARATION (SPLIT WORDS INTO CHARS)
+       ========================================================================= */
+    function initManifestoText() {
+      document.querySelectorAll('.manifesto-word').forEach(wEl => {
+        const text = wEl.dataset.text;
+        if (!text) return;
+        wEl.innerHTML = '';
+        for (let i = 0; i < text.length; i++) {
+          const span = document.createElement('span');
+          span.className = 'manifesto-char';
+          span.textContent = text[i];
+          wEl.appendChild(span);
+        }
+      });
+    }
+
+    /* =========================================================================
+       10. INITIALIZATION
+       ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      updateScaling();
+      initHeroHeadline();
+      initCards();
+      initSkyMedia();
+      initManifestoText();
+
+      loadStartTime = performance.now();
+      requestAnimationFrame(renderLoop);
+    });
+
+    window.addEventListener('resize', () => {
+      updateScaling();
+    });
+  </script>
+</body>
+</html>
