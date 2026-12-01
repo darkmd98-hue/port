@@ -19,16 +19,91 @@
 @media(max-width:860px){:root{--header:70px}.site-header{height:70px;padding:0 18px}.brand-mark{width:34px;height:34px}.brand-name{font-size:20px}.brand-sub{font-size:8px}.main-nav{display:none}.menu-toggle{display:inline-flex;align-items:center}.mobile-nav{display:flex}.head-actions{gap:7px}.pill{padding:11px 13px;font-size:9px}.hero-copy{left:22px;top:15vh;width:min(67vw,470px)}.hero-index{margin-bottom:18px}.hero-title{font-size:clamp(55px,12vw,92px)}.hero-description{max-width:33ch;font-size:12px}.hero-indexmark{top:9%}.hero-pager{right:15px}.hero-hint{bottom:18px}.hero-shade{background:linear-gradient(90deg,rgba(11,12,14,.8),rgba(11,12,14,.18) 62%,transparent)}.bench{grid-template-columns:1fr;gap:10px}.bench-copy{max-width:640px}.iris-wrap{min-height:450px}.iris-svg,.iris-glow{width:min(70vw,420px);height:min(70vw,420px)}.catalog-columns{grid-template-columns:1fr 1fr;gap:25px}.catalog-col:last-child{grid-column:1/-1}.visit{grid-template-columns:1fr;gap:38px}.drawer{width:min(560px,100vw)}}
 @media(max-width:560px){.site-header{padding:0 13px}.brand{gap:8px}.brand-mark{width:31px;height:31px}.brand-mark svg{width:23px}.brand-name{font-size:18px}.brand-sub{font-size:7px;letter-spacing:.15em}.head-actions .book-cta{display:none}.pill{padding:10px 11px}.cart-pill{gap:6px}.hero-copy{top:14vh;left:18px;width:calc(100vw - 82px)}.hero-title{font-size:clamp(52px,14vw,76px)}.hero-description{font-size:11px;line-height:1.65;margin-bottom:13px}.hero-chips{gap:5px;margin-bottom:17px}.chip{font-size:8px;padding:7px 9px}.buy-row{gap:12px}.hero-price{font-size:32px}.hero-view{font-size:9px;padding:12px 14px}.hero-index{font-size:9px}.progress-line{width:52px}.hero-indexmark{font-size:12px;top:11%}.hero-pager{right:8px}.hero-hint{font-size:7px;letter-spacing:.13em}.section{padding:82px 20px}.section-head{margin-bottom:32px}.section-title{font-size:clamp(48px,13vw,76px)}.bench{padding-top:90px}.bench-copy p{font-size:12px}.stats{gap:12px}.stat{min-width:85px;padding-left:9px}.stat strong{font-size:29px}.stat span{font-size:8px}.iris-wrap{min-height:340px}.iris-svg,.iris-glow{width:min(84vw,360px);height:min(84vw,360px)}.catalog-columns{grid-template-columns:1fr;gap:26px}.catalog-col:last-child{grid-column:auto}.camera-row{grid-template-columns:64px 1fr auto}.thumb{width:64px;height:64px}.visit-copy h2{font-size:clamp(55px,15vw,80px)}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.booking-card{padding:24px 19px}.site-footer{padding:65px 12px 20px}.footer-word{font-size:17vw}.footer-bottom{font-size:8px;gap:8px;align-items:flex-start}.footer-links{gap:10px}.drawer-scroll{padding:18px 20px 26px}.turntable{height:255px}.turntable:before{width:225px;height:225px}.turntable:after{width:202px;height:202px}.drawer-camera{max-height:210px}.drawer-title{font-size:48px}.drawer-description{font-size:11px}.print{padding:4px 4px 8px}.cart-menu{top:62px;right:12px}.mobile-nav{top:62px;right:12px}.toast{max-width:calc(100vw - 24px);white-space:normal;font-size:10px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+/* Creator Content (3D reel sphere) */
+:root{--cc-head:84px}
+body.cc-compact{--cc-head:70px}
+body.cc-lit{overflow:hidden}
+#creators{position:relative;background:var(--bg);border-top:1px solid var(--line);height:calc(100vh + 36vh);height:calc(100dvh + 36dvh);--cc-persp:1150px;--cc-hw:min(56vw,640px);--cc-cw:140px}
+.cc-pin{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;isolation:isolate;background:radial-gradient(circle at 50% 54%,rgba(61,123,255,.10),transparent 60%),var(--bg)}
+#ccStage{position:absolute;inset:0;z-index:10;perspective:var(--cc-persp);perspective-origin:50% 50%;overflow:hidden;touch-action:none}
+@media(pointer:coarse){#ccStage{touch-action:pan-y}}
+#ccWorld{position:absolute;top:calc(50% + 40px);left:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+#ccOrb{position:absolute;top:0;left:0;width:0;height:0;transform-style:preserve-3d;opacity:1;transform:none}
+#ccHeadline{position:absolute;top:0;left:0;width:var(--cc-hw);margin-left:calc(var(--cc-hw)/-2);text-align:center;font-family:"Barlow Condensed",sans-serif;font-weight:600;text-transform:uppercase;font-size:clamp(40px,6vw,96px);line-height:.9;letter-spacing:.01em;color:var(--ink);text-shadow:0 2px 34px rgba(0,0,0,.6);pointer-events:none;user-select:none;-webkit-user-select:none}
+#ccHeadline .inner{position:absolute;top:0;left:0;width:100%;transform:translateY(-50%)}
+#ccHeadline .inner span{display:inline-block;opacity:0;transform:translateY(.42em);filter:blur(7px)}
+#creators.revealed #ccHeadline .inner span{opacity:1;transform:none;filter:none;transition:opacity 1.05s var(--out) calc(.5s + var(--i)*.085s),transform 1.15s var(--out) calc(.5s + var(--i)*.085s),filter 1.05s var(--out) calc(.5s + var(--i)*.085s)}
+.cc-card{position:absolute;top:0;left:0;width:var(--cc-cw);height:calc(var(--cc-cw)*16/9);margin-left:calc(var(--cc-cw)/-2);margin-top:calc(var(--cc-cw)*-8/9);transform-style:preserve-3d;cursor:pointer;will-change:transform,opacity}
+.cc-card figure{position:relative;width:100%;height:100%;margin:0;overflow:hidden;border-radius:4px;background:var(--card);opacity:0;transition:transform .5s ease,opacity .8s ease-out}
+#creators.revealed .cc-card figure{opacity:1}
+.cc-card:hover figure{transform:scale(1.045)}
+.cc-card figure video{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease-out;pointer-events:none}
+.cc-card.cc-ready figure video{opacity:1}
+.cc-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px;background:var(--card);text-align:center;transition:opacity .35s ease;pointer-events:none}
+.cc-card.cc-ready .cc-fallback{opacity:0}
+.cc-playmini{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center}
+.cc-playmini:after{content:'';width:0;height:0;margin-left:2px;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:8px solid var(--blue2)}
+.cc-fallback span{font:600 9px 'Barlow Semi Condensed',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.cc-card figure::after{content:'';position:absolute;inset:0;background:rgba(11,12,14,var(--d,0));box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);border-radius:4px;pointer-events:none}
+.cc-vig{position:absolute;inset:0;z-index:12;pointer-events:none;background:radial-gradient(ellipse 88% 92% at 50% 50%,transparent 48%,rgba(11,12,14,.3) 80%,rgba(11,12,14,.78) 100%);transition:opacity .6s var(--out)}
+body.cc-lit .cc-vig{opacity:0}
+.cc-top{position:absolute;z-index:14;left:max(20px,3.6vw);top:calc(var(--cc-head) + 22px);display:flex;align-items:center;gap:17px;font:600 11px 'Barlow Semi Condensed',sans-serif;letter-spacing:.16em;text-transform:uppercase;pointer-events:none;opacity:0;transform:translateY(10px);transition:opacity 1.2s .15s var(--out),transform 1.2s .15s var(--out)}
+.cc-line{width:72px;height:1px;background:rgba(255,255,255,.16);display:block}.cc-line i{display:block;width:100%;height:1px;background:var(--blue)}.cc-count{color:var(--mute)}
+.cc-credit{position:absolute;z-index:14;left:max(20px,3.6vw);bottom:28px;max-width:min(320px,46vw);pointer-events:none;opacity:0;transform:translateY(10px);transition:opacity 1.2s .15s var(--out),transform 1.2s .15s var(--out)}
+.cc-credit h3{margin:0 0 6px;font:600 19px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.02em;color:var(--ink)}
+.cc-credit p{margin:0;font:400 13px/1.6 Inter,sans-serif;color:#c3c7cf}
+.cc-cue{position:absolute;z-index:14;left:50%;bottom:28px;transform:translateX(-50%) translateY(10px);display:flex;flex-direction:column;align-items:center;gap:10px;font:500 10px 'Barlow Semi Condensed',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:rgba(238,240,243,.42);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity 1.2s .15s var(--out),transform 1.2s .15s var(--out)}
+.cc-cue-bar{width:44px;height:1px;background:rgba(255,255,255,.14);position:relative;overflow:hidden;display:block}
+.cc-cue-bar i{position:absolute;inset:0 auto 0 0;width:18px;background:var(--blue2);animation:ccSweep 2.6s ease infinite}
+@keyframes ccSweep{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+#creators.revealed .cc-top,#creators.revealed .cc-credit{opacity:1;transform:translateY(0)}
+#creators.revealed .cc-cue{opacity:1;transform:translateX(-50%) translateY(0)}
+body.cc-lit #creators.revealed .cc-credit{opacity:0;transform:translateY(10px)}
+body.cc-lit #creators.revealed .cc-cue{opacity:0;transform:translateX(-50%) translateY(10px)}
+#ccLit{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:clamp(64px,9vh,96px) max(20px,3.6vw);opacity:0;pointer-events:none;overflow-y:auto;transition:opacity .42s ease}
+body.cc-lit #ccLit{opacity:1;pointer-events:auto}
+.cc-scrim{position:fixed;inset:0;background:transparent}
+.cc-litbox{position:relative;z-index:1;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;justify-content:center;gap:clamp(28px,4vw,64px);max-width:1040px;width:100%}
+.cc-plate{position:relative;aspect-ratio:9/16;height:min(78vh,760px);height:min(78dvh,760px);width:auto;border-radius:6px;overflow:hidden;background:var(--card);box-shadow:0 30px 90px rgba(0,0,0,.75),0 0 0 1px var(--line);transition:transform .62s ease,opacity .42s ease;transform-origin:center center;cursor:pointer}
+.cc-plate video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s ease}
+.cc-plate.playing video{opacity:1}
+.cc-unavail{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(11,12,14,.78);font:600 10px 'Barlow Semi Condensed',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);opacity:0;pointer-events:none;transition:opacity .25s ease;white-space:nowrap}
+.cc-plate.unavail .cc-unavail{opacity:1}
+.cc-playglyph{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.9);z-index:4;width:58px;height:58px;border-radius:50%;background:rgba(61,123,255,.92);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s var(--spring);box-shadow:0 12px 32px rgba(0,0,0,.5)}
+.cc-playglyph span{width:0;height:0;margin-left:4px;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff}
+.cc-plate.paused:not(.unavail) .cc-playglyph{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.cc-closebtn{position:absolute;top:12px;right:12px;z-index:5;min-width:44px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:rgba(11,12,14,.5);color:var(--ink);font:600 10px 'Barlow Semi Condensed',sans-serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:border-color .2s}
+.cc-closebtn:hover{border-color:var(--ink)}
+.cc-soundbtn{position:absolute;right:12px;bottom:16px;z-index:5;min-width:44px;min-height:44px;padding:6px 8px;border:1px solid var(--line);border-radius:999px;background:rgba(11,12,14,.58);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;transition:border-color .2s}
+.cc-soundbtn:hover{border-color:var(--ink)}
+.cc-soundbtn svg{width:15px;height:15px}
+.cc-soundbtn span{font:600 10px/1 'Barlow Semi Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.cc-soundbtn[aria-pressed="false"] .cc-snd-on,.cc-soundbtn[aria-pressed="true"] .cc-snd-off{display:none}
+.cc-prog{position:absolute;left:0;right:0;bottom:0;height:3px;z-index:6;background:rgba(255,255,255,.18);cursor:pointer}
+.cc-prog i{display:block;height:100%;width:0%;background:var(--blue)}
+.cc-meta{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.cc-litlabel{font:600 10px 'Barlow Semi Condensed',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--blue2)}
+#ccLitTitle{font:600 clamp(34px,4vw,64px)/.92 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:0;color:var(--ink)}
+#ccCursor{position:fixed;left:0;top:0;z-index:300;pointer-events:none;transform:translate3d(-999px,-999px,0)}
+#ccCursor span{display:inline-block;background:var(--blue);color:#fff;padding:8px 13px;border-radius:999px;font:600 11px 'Barlow Semi Condensed',sans-serif;letter-spacing:.18em;text-transform:uppercase;box-shadow:0 8px 26px rgba(0,0,0,.5);opacity:0;transform:scale(.85);transition:opacity .25s ease,transform .25s ease;white-space:nowrap}
+#ccCursor.show span{opacity:1;transform:scale(1)}
+#ccCursor b{animation:blink 1.2s infinite;margin-right:5px}
+@media(hover:none),(pointer:coarse){#ccCursor{display:none!important}}
+@media(max-width:860px){:root{--cc-head:70px}.cc-plate{height:min(72vh,640px);height:min(72dvh,640px)}.cc-litbox{grid-template-columns:1fr;justify-items:center;gap:18px}.cc-meta{align-items:center;text-align:center}.cc-top{top:calc(var(--cc-head) + 22px)}#ccHeadline{font-size:clamp(34px,11vw,58px)}}
+@media(max-width:640px){#creators{--cc-hw:min(84vw,360px)}.cc-credit,.cc-cue{display:none}#ccLit{padding:calc(60px + env(safe-area-inset-top)) 16px 28px}.cc-plate{height:min(64vh,560px);height:min(64dvh,560px)}#ccLitTitle{font-size:clamp(26px,8vw,36px)}}
+@media(max-width:380px){#creators{--cc-hw:min(88vw,320px)}}
+@media(max-height:520px) and (orientation:landscape){.cc-credit,.cc-cue{display:none}#ccHeadline{font-size:clamp(22px,7vh,40px)}.cc-litbox{grid-template-columns:auto minmax(0,1fr);justify-items:start;gap:24px}.cc-meta{align-items:flex-start;text-align:left}.cc-plate{height:calc(100dvh - 90px)}}
+@media(prefers-reduced-motion:reduce){#creators *,#creators *::before,#creators *::after,#ccLit *,#ccCursor *{animation-duration:.01ms!important;transition-duration:.14s!important}}
 </style>
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
 <header class="site-header" id="siteHeader">
   <a class="brand" href="#top" aria-label="Aperture Row home"><span class="brand-mark"><svg id="brandIris" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="18" stroke="#7aa4ff" stroke-opacity=".45"/><g stroke="#9dbaff" stroke-width="1.05" stroke-linecap="round"><path d="M20 4v14"/><path d="M20 4v14" transform="rotate(60 20 20)"/><path d="M20 4v14" transform="rotate(120 20 20)"/><path d="M20 4v14" transform="rotate(180 20 20)"/><path d="M20 4v14" transform="rotate(240 20 20)"/><path d="M20 4v14" transform="rotate(300 20 20)"/></g><circle cx="20" cy="20" r="5" fill="#3d7bff" fill-opacity=".6"/></svg></span><span><span class="brand-name">APERTURE ROW</span><span class="brand-sub">VINTAGE CAMERAS · BERLIN</span></span></a>
-  <nav class="main-nav" aria-label="Main navigation"><a href="#bench">THE BENCH</a><a href="#catalog">CATALOG</a><a href="/tides.html">POSTERS</a><a href="#visit">VISIT</a></nav>
+  <nav class="main-nav" aria-label="Main navigation"><a href="#bench">THE BENCH</a><a href="#catalog">CATALOG</a><a href="/tides.html">POSTERS</a><a href="/#creators">CREATORS</a><a href="#visit">VISIT</a></nav>
   <div class="head-actions"><button class="pill cart-pill" id="cartToggle" aria-expanded="false">CART <span class="cart-count" id="cartCount">0</span></button><button class="pill menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Toggle navigation menu">MENU</button><a class="pill primary book-cta" href="#visit">BOOK A SESSION</a></div>
 </header>
-<nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation"><a href="#bench">THE BENCH</a><a href="#catalog">CATALOG</a><a href="/tides.html">POSTERS</a><a href="#visit">VISIT</a></nav>
+<nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation"><a href="#bench">THE BENCH</a><a href="#catalog">CATALOG</a><a href="/tides.html">POSTERS</a><a href="/#creators">CREATORS</a><a href="#visit">VISIT</a></nav>
 <div class="cart-menu" id="cartMenu" aria-label="Shopping cart"><div class="cart-head"><span>YOUR CART</span><span id="cartQtyLabel">0 ITEMS</span></div><div class="cart-items" id="cartItems"></div><div class="cart-total"><span>TOTAL</span><span id="cartTotal">0 €</span></div><button class="checkout" id="checkoutBtn">CHECKOUT</button></div>
 <main id="top">
 <section id="hero" aria-label="Featured vintage cameras"><div class="hero-stage" id="heroStage"><canvas id="discCanvas"></canvas><canvas id="ringCanvas"></canvas><div class="hero-items" id="heroItems"></div><div class="hero-shade"></div><div class="hero-indexmark"><div class="triangle"></div><span id="apertureReadout">f/2</span></div>
@@ -39,11 +114,46 @@
   <div class="iris-wrap reveal" id="irisWrap"><div class="iris-glow" id="irisGlow"></div><svg class="iris-svg" id="irisSvg" viewBox="0 0 400 400" aria-label="Nine blade aperture iris"><defs><radialGradient id="bezel"><stop offset=".72" stop-color="#202228"/><stop offset=".9" stop-color="#30333a"/><stop offset="1" stop-color="#15161a"/></radialGradient><linearGradient id="bladeA" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#747984"/><stop offset=".48" stop-color="#383b43"/><stop offset="1" stop-color="#191a1e"/></linearGradient><linearGradient id="bladeB" x1="1" y1="0" x2="0" y2="1"><stop stop-color="#858b95"/><stop offset=".45" stop-color="#41444b"/><stop offset="1" stop-color="#17181c"/></linearGradient><radialGradient id="irisLight"><stop stop-color="#dce7ff"/><stop offset=".25" stop-color="#9fbcff"/><stop offset=".62" stop-color="#3d7bff"/><stop offset="1" stop-color="#0a1430"/></radialGradient><clipPath id="irisClip"><circle cx="200" cy="200" r="145"/></clipPath></defs><circle class="iris-bezel" cx="200" cy="200" r="190"/><circle class="iris-groove" cx="200" cy="200" r="177"/><circle class="iris-groove" cx="200" cy="200" r="158"/><g id="irisTicks"></g><g id="irisLabels"></g><g clip-path="url(#irisClip)" id="bladeGroup"></g><circle id="irisOpening" class="iris-center" cx="200" cy="200" r="70"/><circle class="iris-groove" cx="200" cy="200" r="57"/><circle cx="200" cy="200" r="12" fill="#0a1430" stroke="#7aa4ff" stroke-opacity=".6"/></svg><div class="iris-readout" id="irisReadout">f/2.8 <small>· HOVER TO OPEN</small></div></div>
 </section>
 <section id="catalog" class="section catalog"><div class="section-head reveal"><div><div class="eyebrow blue">THE CATALOG · TESTED, TAGGED, READY</div><h2 class="section-title">EVERYTHING /<br>ON THE SHELF.</h2></div><div class="label">Six cameras. One good first roll.</div></div><div class="catalog-columns" id="catalogColumns"></div></section>
+<section id="creators" aria-label="Creator Content">
+  <div class="cc-pin">
+    <div class="cc-top"><span class="blue">CREATOR CONTENT</span><span class="cc-line"><i></i></span><span class="cc-count" id="ccCount">8 REELS</span></div>
+    <div id="ccStage">
+      <div id="ccWorld">
+        <div id="ccOrb"></div>
+        <h2 id="ccHeadline"><span class="inner"><span style="--i:0">SHOT</span> <span style="--i:1">ON</span> <span style="--i:2">THE</span> <span style="--i:3">ROW</span></span></h2>
+      </div>
+    </div>
+    <div class="cc-vig" aria-hidden="true"></div>
+    <div class="cc-credit"><h3>MADE AT THE BENCH</h3><p>Short films from the shop floor and the street, all shot on the cameras we sell and service.</p></div>
+    <div class="cc-cue" aria-hidden="true"><span class="cc-cue-bar"><i></i></span><span>DRAG TO ROTATE · TAP A REEL</span></div>
+  </div>
+</section>
 <section id="visit" class="section visit"><div class="visit-copy reveal"><div class="eyebrow blue">COME BY THE SHOP</div><h2>BRING YOUR<br>CAMERA IN.</h2><p class="hours">Tuesday – Saturday<br>11:00 – 19:00 · Sundays by appointment</p><p class="address">Lichtstraße 12<br>10119 Berlin</p><p>Not sure what's wrong? Bring it by for a free condition check. We'll take a look together, no pressure and no charge.</p></div><div class="booking-card reveal"><h3>BOOK A BENCH SESSION</h3><form id="bookingForm"><div class="form-grid"><div class="field"><label for="bookDate">DATE</label><input type="date" id="bookDate" required></div><div class="field"><label for="bookTime">TIME</label><select id="bookTime" required><option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option><option>18:00</option></select></div><div class="field full"><label for="sessionType">SESSION</label><select id="sessionType" required><option>Condition check · free</option><option>Repair estimate</option><option>Film 101 workshop · 35 €</option><option>Private viewing</option></select></div><div class="field full"><label for="bookName">YOUR NAME</label><input id="bookName" name="name" placeholder="Name" autocomplete="name" required></div></div><button class="booking-submit" id="bookingSubmit" type="submit">REQUEST A SESSION →</button></form><div class="booking-overlay" id="bookingOverlay"><div><svg class="check-svg" viewBox="0 0 28 28"><path d="m5 14 6 6L23 7"/></svg><h3>YOU'RE BOOKED</h3><p id="bookingSummary"></p><div class="booking-code" id="bookingCode"></div></div></div></div></section>
 </main>
 <footer class="site-footer"><div class="footer-word">APERTURE ROW</div><div class="footer-bottom"><span>© 2026 APERTURE ROW · BERLIN</span><div class="footer-links"><a href="#top">BACK TO TOP ↑</a><a href="#visit">CONTACT</a><span>MADE FOR THE LONG ROLL</span></div></div></footer>
 <div class="scrim" id="scrim"></div><aside class="drawer" id="drawer" aria-label="Camera details" aria-hidden="true"><div class="drawer-scroll" id="drawerScroll"><div class="drawer-top"><span class="drawer-label" id="drawerLabel">01 / 06 · RANGEFINDER</span><button class="close-btn" id="closeDrawer" aria-label="Close details">×</button></div><div class="turntable" id="turntable"><img class="drawer-camera" id="drawerCamera" alt="" /></div><h2 class="drawer-title" id="drawerTitle"></h2><p class="drawer-description" id="drawerDescription"></p><div class="subhead">SPECS</div><div class="spec-grid" id="specGrid"></div><div class="subhead">CONDITION</div><div class="condition-list" id="conditionList"></div><div class="subhead">KIT</div><div class="kit-options" id="kitOptions"></div><div class="warranty-row"><div class="warranty-copy"><strong>Extended warranty · 24 months · +39 €</strong><small>Free re-calibration in year two</small></div><button class="toggle" id="warrantyToggle" aria-label="Toggle extended warranty" aria-pressed="false"></button></div><div class="subhead">SHOT ON THIS CAMERA</div><div class="prints" id="prints"></div></div><div class="drawer-footer"><button class="add-cart" id="addCart"><span>ADD TO CART</span><span id="drawerPrice">890 €</span></button></div></aside>
 <div class="lightbox" id="lightbox"><div class="lightbox-inner"><button class="close-btn lightbox-close" id="lightboxClose">×</button><img id="lightboxImage" alt="Film sample photograph"><div class="lightbox-caption"><span id="lightboxCaption">SHOT ON RANGER 35</span><b>▸ 14A</b></div></div></div><div class="toast" id="toast"><img id="toastImage" alt=""><span id="toastText"></span></div><div class="cursor-pill" id="cursorPill"><b>●</b> VIEW DETAILS</div>
+<div id="ccLit" role="dialog" aria-modal="true" aria-label="Reel player" aria-hidden="true">
+  <div class="cc-scrim" data-close></div>
+  <div class="cc-litbox">
+    <div class="cc-plate" id="ccPlate">
+      <video id="ccLitVideo" playsinline muted loop preload="none" disablepictureinpicture></video>
+      <div class="cc-unavail" id="ccUnavail">Reel coming soon</div>
+      <div class="cc-playglyph" id="ccPlayGlyph" aria-hidden="true"><span></span></div>
+      <button class="cc-closebtn" type="button" data-close aria-label="Close reel">CLOSE</button>
+      <button class="cc-soundbtn" id="ccSoundBtn" type="button" aria-label="Toggle sound" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path class="cc-snd-on" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14"/><path class="cc-snd-off" d="m22 9-6 6M16 9l6 6"/></svg>
+        <span id="ccSoundLabel">SOUND OFF</span>
+      </button>
+      <div class="cc-prog" id="ccProg" role="slider" aria-label="Reel progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="ccProgFill"></i></div>
+    </div>
+    <div class="cc-meta">
+      <div class="cc-litlabel">CREATOR CONTENT</div>
+      <h3 id="ccLitTitle"></h3>
+    </div>
+  </div>
+</div>
+<div id="ccCursor" aria-hidden="true"><span><b>●</b> PLAY REEL</span></div>
 <script>
 const BASE='https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_';
 const img=(id,w=240)=>`https://images.higgs.ai/?default=1&output=webp&url=${encodeURIComponent(BASE+id+'.png')}&w=${w}&q=85`;
@@ -77,7 +187,7 @@ function updateHeroTop(){const r=$('#hero').getBoundingClientRect();heroTop=r.to
 function requestFrame(){if(!heroRunning){heroRunning=true;requestAnimationFrame(tick)}}
 function tick(t){heroRunning=false;const g=geometry(),inside=scrollY+innerHeight>heroTop&&scrollY<heroTop+$('#hero').offsetHeight; if(!inside)return;const raw=Math.max(0,Math.min(5,(scrollY-heroTop)/seg));const dt=lastFrame?Math.min(.05,(t-lastFrame)/1000):.016;lastFrame=t;const old=posS;posS+=(raw-posS)*(1-Math.exp(-dt*11));const velocity=(posS-old)/Math.max(dt,.001);const next=Math.round(posS);if(next!==active)setContent(next);const springsPending=renderItems(posS,velocity);const rot=-posS*g.DELTA;if(!Number.isFinite(lastRingAngle)||Math.abs(rot-lastRingAngle)>.0002)drawRing(rot);$('#heroStage').style.setProperty('--marker-x',`${g.CX}px`);if(Math.abs(raw-posS)>.001||springsPending)requestFrame();else lastFrame=0}
 function inHero(){return scrollY+innerHeight>heroTop&&scrollY<heroTop+$('#hero').offsetHeight}
-function handleScroll(){const y=scrollY;$('#siteHeader').classList.toggle('compact',y>40);updateHeroTop();if(inHero())requestFrame();if(irisVisible&&!irisHover)updateIris();if(scrollTimer)clearTimeout(scrollTimer);scrollTimer=setTimeout(()=>{if(inHero()){const snap=Math.round(Math.max(0,Math.min(5,(scrollY-heroTop)/seg)));window.scrollTo({top:heroTop+snap*seg,behavior:'smooth'})}},170)}let scrollTimer;
+function handleScroll(){const y=scrollY;$('#siteHeader').classList.toggle('compact',y>40);document.body.classList.toggle('cc-compact',y>40);updateHeroTop();if(inHero())requestFrame();if(irisVisible&&!irisHover)updateIris();if(scrollTimer)clearTimeout(scrollTimer);scrollTimer=setTimeout(()=>{if(inHero()){const snap=Math.round(Math.max(0,Math.min(5,(scrollY-heroTop)/seg)));window.scrollTo({top:heroTop+snap*seg,behavior:'smooth'})}},170)}let scrollTimer;
 function wheel(e){if(!inHero())return;const raw=Math.max(0,Math.min(5,(scrollY-heroTop)/seg));if((raw<=.01&&e.deltaY<0)||(raw>=4.99&&e.deltaY>0))return;e.preventDefault();interacted=true;$('#heroHint').classList.add('hidden');wheelAcc+=e.deltaY;if(Math.abs(wheelAcc)>24&&Date.now()>wheelLock){const dir=Math.sign(wheelAcc);wheelAcc=0;wheelLock=Date.now()+620;window.scrollTo({top:heroTop+Math.max(0,Math.min(5,Math.round(raw)+dir))*seg,behavior:'smooth'})}}
 function showToast(camera,text){clearTimeout(toastTimer);const t=$('#toast');if(camera){$('#toastImage').src=img(assets[camera.key],200);$('#toastImage').style.display='block'}else $('#toastImage').style.display='none';$('#toastText').textContent=text;t.classList.add('show');toastTimer=setTimeout(()=>t.classList.remove('show'),3200)}
 function openDrawer(idx){selectedCam=idx;kit='camera';warranty=false;const c=cameras[idx];$('#drawerLabel').textContent=`0${idx+1} / 06 · ${c.type.toUpperCase()}`;$('#drawerCamera').src=img(assets[c.key],700);$('#drawerCamera').alt=c.name;$('#drawerTitle').textContent=c.name;$('#drawerDescription').textContent=c.desc;$('#specGrid').innerHTML=c.specs.map(([k,v])=>`<div class="spec"><span>${k}</span><b>${v}</b></div>`).join('');$('#conditionList').innerHTML=c.condition.map(x=>`<span class="condition-chip">${x}</span>`).join('');const kitPrice=Math.round((c.price*.07+20)/5)*5;$('#kitOptions').innerHTML=`<button class="kit-option selected" data-kit="camera"><i class="radio-dot"></i><span><strong>Camera only</strong><small>Serviced, with cap &amp; strap</small></span></button><button class="kit-option" data-kit="shooter"><i class="radio-dot"></i><span><strong>Shooter kit · +${fmt(kitPrice)}</strong><small>+ case, 3 rolls, cable</small></span></button>`;$$('.kit-option').forEach(b=>b.onclick=()=>{kit=b.dataset.kit;$$('.kit-option').forEach(x=>x.classList.toggle('selected',x===b));updateDrawerPrice()});$('#warrantyToggle').classList.remove('on');$('#warrantyToggle').setAttribute('aria-pressed','false');$('#warrantyToggle').onclick=()=>{warranty=!warranty;$('#warrantyToggle').classList.toggle('on',warranty);$('#warrantyToggle').setAttribute('aria-pressed',String(warranty));updateDrawerPrice()};$('#prints').innerHTML=c.shots.map(k=>`<button class="print" data-shot="${k}" aria-label="View ${photos[k]}"><img src="${img(assets[k],500)}" alt="${photos[k]}" loading="lazy"><span></span></button>`).join('');$$('.print').forEach(p=>p.onclick=()=>openLightbox(p.dataset.shot,c.name));updateDrawerPrice();$('#scrim').classList.add('show');$('#drawer').classList.add('open');$('#drawer').setAttribute('aria-hidden','false');$('#drawerScroll').scrollTop=0;document.body.style.overflow='hidden'}
@@ -97,10 +207,201 @@ $('#heroView').onclick=()=>openDrawer(active);$('#closeDrawer').onclick=closeDra
 $('#drawerCamera').addEventListener('pointermove',e=>{const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;e.currentTarget.style.transform=`rotateY(${x*24}deg) rotateX(${-y*20}deg)`});$('#drawerCamera').addEventListener('pointerleave',e=>e.currentTarget.style.transform='rotateY(0) rotateX(0)');
 $('#heroStage').addEventListener('pointerdown',e=>{if(e.target.closest('.hero-copy,.hero-pager,.hero-view')||e.button!==0)return;drag={x:e.clientX,start:scrollY,at:performance.now(),last:e.clientX};$('#heroStage').setPointerCapture(e.pointerId);interacted=true;$('#heroHint').classList.add('hidden')});$('#heroStage').addEventListener('pointermove',e=>{if(drag){const g=geometry(),dx=e.clientX-drag.x;window.scrollTo(0,drag.start-dx/(g.RI*g.DELTA)*seg);drag.last=e.clientX}else if(hoverCamera){$('#cursorPill').style.left=e.clientX+15+'px';$('#cursorPill').style.top=e.clientY+15+'px'}});$('#heroStage').addEventListener('pointerup',e=>{if(!drag)return;const dx=e.clientX-drag.x,dt=Math.max(20,performance.now()-drag.at),v=-dx/dt*.22,g=geometry(),raw=Math.max(0,Math.min(5,(scrollY-heroTop)/seg)),fling=Math.max(-1.2,Math.min(1.2,v*12));drag=null;window.scrollTo({top:heroTop+Math.max(0,Math.min(5,raw+fling))*seg,behavior:'smooth'})});
 $('#heroStage').addEventListener('pointermove',e=>{if(e.target.closest('.orbit-item.is-active')){hoverCamera=true;$('#cursorPill').style.display='block';$('#cursorPill').style.left=e.clientX+15+'px';$('#cursorPill').style.top=e.clientY+15+'px'}else if(!drag){hoverCamera=false;$('#cursorPill').style.display='none'}});$('#heroStage').addEventListener('pointerleave',()=>{hoverCamera=false;$('#cursorPill').style.display='none'});
-addEventListener('wheel',wheel,{passive:false});addEventListener('keydown',e=>{if(e.key==='Escape'){if(lightboxOpen)closeLightbox();else closeDrawer();toggleCart(false);toggleMobileNav(false)}if(e.key==='Enter'&&!$('#drawer').classList.contains('open')&&inHero()&&!e.target.closest('button,a,input,select'))openDrawer(active);if(inHero()&&['ArrowRight','ArrowDown','ArrowLeft','ArrowUp'].includes(e.key)){e.preventDefault();const dir=['ArrowRight','ArrowDown'].includes(e.key)?1:-1,raw=Math.max(0,Math.min(5,(scrollY-heroTop)/seg));if(!(raw<=0&&dir<0)&&!(raw>=5&&dir>0)){interacted=true;window.scrollTo({top:heroTop+Math.max(0,Math.min(5,Math.round(raw)+dir))*seg,behavior:'smooth'})}}});addEventListener('scroll',handleScroll,{passive:true});addEventListener('resize',()=>{updateHeroTop();drawDisc();lastRingAngle=NaN;requestFrame()});
+addEventListener('wheel',wheel,{passive:false});addEventListener('keydown',e=>{if(e.key==='Escape'){if(ccLitIdx>=0){ccCloseLit();return}if(lightboxOpen)closeLightbox();else closeDrawer();toggleCart(false);toggleMobileNav(false);return}if(ccLitIdx>=0){if(e.code==='Space'&&!e.target.closest('button,a,input,select')){e.preventDefault();ccTogglePlay()}else if(e.key==='m'||e.key==='M'){ccToggleSound()}return}if(e.key==='Enter'&&!$('#drawer').classList.contains('open')&&inHero()&&!e.target.closest('button,a,input,select'))openDrawer(active);if(inHero()&&['ArrowRight','ArrowDown','ArrowLeft','ArrowUp'].includes(e.key)){e.preventDefault();const dir=['ArrowRight','ArrowDown'].includes(e.key)?1:-1,raw=Math.max(0,Math.min(5,(scrollY-heroTop)/seg));if(!(raw<=0&&dir<0)&&!(raw>=5&&dir>0)){interacted=true;window.scrollTo({top:heroTop+Math.max(0,Math.min(5,Math.round(raw)+dir))*seg,behavior:'smooth'})}}});addEventListener('scroll',handleScroll,{passive:true});addEventListener('resize',()=>{updateHeroTop();drawDisc();lastRingAngle=NaN;requestFrame()});
 $('#bookingForm').addEventListener('submit',e=>{e.preventDefault();const b=$('#bookingSubmit');b.disabled=true;b.innerHTML='<i class="spinner"></i>REQUESTING';setTimeout(()=>{b.disabled=false;b.textContent='REQUEST A SESSION →';const date=new Date($('#bookDate').value+'T12:00:00');const formatted=date.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});$('#bookingSummary').textContent=`${$('#sessionType').value} · ${formatted} at ${$('#bookTime').value}`;$('#bookingCode').textContent='BOOKING CODE · AR-'+Math.floor(1000+Math.random()*9000);$('#bookingOverlay').classList.add('show');clearTimeout(bookingTimer);bookingTimer=setTimeout(()=>$('#bookingOverlay').classList.remove('show'),6000)},1100)});
 document.addEventListener('click',e=>{if(!e.target.closest('#cartMenu,#cartToggle'))toggleCart(false);if(!e.target.closest('#mobileNav,#menuToggle'))toggleMobileNav(false)});
-function init(){buildHeroItems();buildCatalog();buildIris();setupReveal();const date=new Date();date.setDate(date.getDate()+2);$('#bookDate').value=date.toISOString().slice(0,10);$('#bookDate').min=new Date().toISOString().slice(0,10);updateHeroTop();drawDisc();fillCopy(cameras[0],0);posS=0;renderItems(0);drawRing(0);setIris(.4);requestFrame()}
+const REELS=[
+  {title:'Reel 1',src:'/reels/reel1.mp4'},
+  {title:'Reel 2',src:'/reels/reel2.mp4'},
+  {title:'Reel 3',src:'/reels/reel3.mp4'},
+  {title:'Reel 4',src:'/reels/reel4.mp4'},
+  {title:'Reel 5',src:'/reels/reel5.mp4'},
+  {title:'Reel 6',src:'/reels/reel6.mp4'},
+  {title:'Reel 7',src:'/reels/reel7.mp4'},
+  {title:'Reel 8',src:'/reels/reel8.mp4'}
+];
+let ccLitIdx=-1,ccLitSource=null,ccMuted=true,ccOpenToken=0,ccLoadTimer=0,ccCloseTimer=0,ccReduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let ccCloseLit=()=>{},ccTogglePlay=()=>{},ccToggleSound=()=>{};
+function initCreators(){
+  const sec=$('#creators'),stage=$('#ccStage'),world=$('#ccWorld'),orb=$('#ccOrb'),head=$('#ccHeadline'),plate=$('#ccPlate'),vid=$('#ccLitVideo'),prog=$('#ccProg'),progFill=$('#ccProgFill'),soundBtn=$('#ccSoundBtn'),soundLbl=$('#ccSoundLabel'),cursor=$('#ccCursor');
+  const N=REELS.length,GA=Math.PI*(3-Math.sqrt(5)),cards=[];
+  $('#ccCount').textContent=`${N} REEL${N===1?'':'S'}`;
+  orb.innerHTML='';
+  REELS.forEach((r,i)=>{
+    const y=N>1?1-(i/(N-1))*2:0,rad=Math.sqrt(Math.max(0,1-y*y)),theta=i*GA,x=Math.cos(theta)*rad,z=Math.sin(theta)*rad,lat=Math.asin(y)*180/Math.PI,lon=Math.atan2(x,z)*180/Math.PI;
+    const el=document.createElement('div');el.className='cc-card';el.dataset.idx=i;
+    el.innerHTML=`<figure><video preload="metadata" muted playsinline></video><div class="cc-fallback"><span class="cc-playmini"></span><span>COMING SOON</span></div></figure>`;
+    const v=el.querySelector('video');
+    const markReady=()=>{if(v.videoWidth>0)el.classList.add('cc-ready')};
+    v.addEventListener('loadeddata',markReady);
+    v.addEventListener('loadedmetadata',()=>{if(v.readyState>=2)markReady()});
+    v.addEventListener('error',()=>el.classList.remove('cc-ready'));
+    v.src=r.src;
+    orb.append(el);
+    cards.push({el,fig:el.querySelector('figure'),x,y,z,lat,lon,op:'',dim:''});
+  });
+  let ccTop=0,ccHeight=1,ccR=220,ccPersp=1150,ccLastW=0,ccLastH=0,ccOnScreen=false,ccRaf=0;
+  let spin=0,tilt=-4,camZ=0,dragX=0,dragY=0,velX=0,velY=0,ccDrag=null;
+  let curX=-999,curY=-999,curTX=-999,curTY=-999,curShow=false,curRaf=0;
+  const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  function ccLayout(force=false){
+    const w=innerWidth,h=innerHeight;
+    if(!force&&Math.abs(w-ccLastW)<20&&Math.abs(h-ccLastH)<20)return;
+    ccLastW=w;ccLastH=h;
+    const availH=h-84,hr=w<=380?.36:w<=640?.40:.44,wr=w<=380?.46:w<=640?.50:.56,fl=w<=380?108:w<=640?120:150;
+    ccR=Math.max(fl,Math.min(460,availH*hr,w*wr));
+    const scale=w<=380?.32:w<=640?.34:.36,cw=Math.round(Math.max(64,ccR*scale));
+    ccPersp=w<=380?620:w<=640?760:w<=900?920:1150;
+    sec.style.setProperty('--cc-cw',cw+'px');
+    sec.style.setProperty('--cc-persp',ccPersp+'px');
+    cards.forEach(c=>{c.el.style.transform=`translate3d(${c.x*ccR}px,${-c.y*ccR}px,${c.z*ccR}px) rotateY(${c.lon}deg) rotateX(${c.lat}deg)`});
+    const rect=sec.getBoundingClientRect();ccTop=rect.top+scrollY;ccHeight=sec.offsetHeight;
+  }
+  function ccRender(){
+    if(!ccDrag&&ccLitIdx<0){
+      if(!ccReduced){dragX+=velX;dragY+=velY;velX*=.94;velY*=.94;if(Math.abs(velX)<.002)velX=0;if(Math.abs(velY)<.002)velY=0}
+      else{velX=0;velY=0}
+    }
+    const maxDY=32-tilt,minDY=-32-tilt;if(dragY>maxDY)dragY=maxDY;if(dragY<minDY)dragY=minDY;
+    const p=Math.max(0,Math.min(1,(scrollY-ccTop)/Math.max(1,ccHeight-innerHeight)));
+    const camZTarget=p*Math.min(64,ccR*.12);
+    camZ+=ccReduced?(camZTarget-camZ):(camZTarget-camZ)*.075;
+    const sx=tilt+dragY,sy=spin+dragX,sxR=sx*Math.PI/180,syR=sy*Math.PI/180;
+    world.style.transform=`translateZ(${camZ}px) rotateY(${sy}deg) rotateX(${sx}deg)`;
+    head.style.transform=`rotateX(${-sx}deg) rotateY(${-sy}deg) translateZ(${ccR*.62}px)`;
+    head.style.opacity=String(Math.max(0,1-p*.55));
+    const near=ccPersp*.66,shade=1-Math.min(1,p*1.6),sX=Math.sin(sxR),cX=Math.cos(sxR),sY=Math.sin(syR),cY=Math.cos(syR);
+    cards.forEach((c,i)=>{
+      const zf=-c.x*sY+((-c.y)*sX+c.z*cX)*cY;
+      const base=.14+.86*Math.pow(Math.max(0,(zf+1)/2),.85);
+      let dim=shade*(1-base);
+      const absZ=zf*ccR+camZ;
+      let fade=absZ>near?Math.max(0,1-(absZ-near)/190):1;
+      if(ccLitIdx>=0){dim=Math.min(1,dim+.78);if(i===ccLitIdx)fade=0}
+      const opStr=fade.toFixed(3),dimStr=dim.toFixed(3);
+      if(c.op!==opStr){c.op=opStr;c.el.style.opacity=opStr}
+      if(c.dim!==dimStr){c.dim=dimStr;c.fig.style.setProperty('--d',dimStr)}
+    });
+  }
+  function ccTick(){ccRaf=0;ccRender();if(ccOnScreen)ccRaf=requestAnimationFrame(ccTick)}
+  function ccStart(){if(ccOnScreen&&!ccRaf)ccRaf=requestAnimationFrame(ccTick)}
+  function ccSetCursor(show){
+    if(!fine)return;
+    curShow=show&&ccLitIdx<0&&!ccDrag;
+    cursor.classList.toggle('show',curShow);
+    if(curShow&&!curRaf)curRaf=requestAnimationFrame(ccCursorTick);
+  }
+  function ccCursorTick(){
+    curRaf=0;
+    if(!curShow)return;
+    curX+=(curTX-curX)*.2;curY+=(curTY-curY)*.2;
+    cursor.style.transform=`translate3d(${curX+14}px,${curY+14}px,0)`;
+    if(Math.abs(curTX-curX)>.3||Math.abs(curTY-curY)>.3)curRaf=requestAnimationFrame(ccCursorTick);
+  }
+  stage.addEventListener('pointerdown',e=>{
+    if(ccLitIdx>=0||(e.pointerType==='mouse'&&e.button!==0))return;
+    const hit=e.target.closest('.cc-card');
+    ccDrag={id:e.pointerId,type:e.pointerType,sx:e.clientX,sy:e.clientY,lx:e.clientX,ly:e.clientY,moved:0,captured:false,hit};
+    if(e.pointerType!=='touch'){stage.setPointerCapture(e.pointerId);ccDrag.captured=true}
+    velX=0;velY=0;ccSetCursor(false);
+  });
+  stage.addEventListener('pointermove',e=>{
+    if(fine&&!ccDrag){
+      curTX=e.clientX;curTY=e.clientY;
+      if(!curShow&&e.target.closest('.cc-card')){curX=curTX;curY=curTY;ccSetCursor(true)}
+      else if(curShow&&!e.target.closest('.cc-card'))ccSetCursor(false);
+      else if(curShow&&!curRaf)curRaf=requestAnimationFrame(ccCursorTick);
+    }
+    if(!ccDrag||e.pointerId!==ccDrag.id)return;
+    const dx=e.clientX-ccDrag.lx,dy=e.clientY-ccDrag.ly,tdx=Math.abs(e.clientX-ccDrag.sx),tdy=Math.abs(e.clientY-ccDrag.sy);
+    if(!ccDrag.captured&&ccDrag.type==='touch'&&(tdx>10||tdy>10)){
+      if(tdy>tdx*1.15){ccDrag=null;return}
+      stage.setPointerCapture(e.pointerId);ccDrag.captured=true;
+    }
+    ccDrag.moved=Math.max(ccDrag.moved,Math.hypot(e.clientX-ccDrag.sx,e.clientY-ccDrag.sy));
+    ccDrag.lx=e.clientX;ccDrag.ly=e.clientY;
+    dragX+=dx*.13;dragY=Math.max(-32-tilt,Math.min(32-tilt,dragY-dy*.13));
+    if(!ccReduced){velX=dx*.13;velY=-dy*.13}
+  });
+  function ccEndDrag(e){
+    if(!ccDrag||e.pointerId!==ccDrag.id)return;
+    const d=ccDrag;ccDrag=null;
+    const slop=d.type==='touch'||matchMedia('(pointer:coarse)').matches?14:6;
+    if(d.moved<=slop&&d.hit)ccOpenLit(Number(d.hit.dataset.idx),d.hit);
+  }
+  stage.addEventListener('pointerup',ccEndDrag);
+  stage.addEventListener('pointercancel',()=>{ccDrag=null});
+  stage.addEventListener('pointerleave',()=>ccSetCursor(false));
+  function ccSyncSound(){
+    vid.muted=ccMuted;
+    soundBtn.setAttribute('aria-pressed',String(!ccMuted));
+    soundLbl.textContent=ccMuted?'SOUND OFF':'SOUND ON';
+  }
+  ccToggleSound=()=>{ccMuted=!ccMuted;ccSyncSound()};
+  ccTogglePlay=()=>{
+    if(plate.classList.contains('unavail'))return;
+    if(vid.paused){vid.play().then(()=>{plate.classList.remove('paused');plate.classList.add('playing')}).catch(()=>{})}
+    else{vid.pause();plate.classList.add('paused')}
+  };
+  function ccOpenLit(idx,sourceEl){
+    const r=REELS[idx];if(!r)return;
+    clearTimeout(ccCloseTimer);clearTimeout(ccLoadTimer);
+    const tok=++ccOpenToken;
+    ccLitIdx=idx;ccLitSource=sourceEl||cards[idx]?.el||null;
+    ccSetCursor(false);
+    $('#ccLitTitle').textContent=r.title;
+    plate.classList.remove('playing','paused','unavail');
+    progFill.style.width='0%';prog.setAttribute('aria-valuenow','0');
+    ccSyncSound();
+    document.body.classList.add('cc-lit');$('#ccLit').setAttribute('aria-hidden','false');
+    const sr=ccLitSource?ccLitSource.getBoundingClientRect():null,pr=plate.getBoundingClientRect();
+    if(sr&&pr.width&&!ccReduced){
+      const dx=(sr.left+sr.width/2)-(pr.left+pr.width/2),dy=(sr.top+sr.height/2)-(pr.top+pr.height/2),sc=Math.max(.04,sr.width/pr.width);
+      plate.style.transition='none';plate.style.transform=`translate(${dx}px,${dy}px) scale(${sc})`;plate.style.opacity='0';
+      void plate.offsetWidth;
+      plate.style.transition='';plate.style.transform='';plate.style.opacity='';
+    }else{plate.style.transition='';plate.style.transform='';plate.style.opacity=''}
+    vid.pause();vid.src=r.src;vid.muted=ccMuted;vid.load();
+    ccLoadTimer=setTimeout(()=>{if(tok===ccOpenToken&&vid.readyState<2){plate.classList.add('unavail');plate.classList.remove('playing','paused')}},3000);
+    if(ccReduced){
+      const onMeta=()=>{if(tok!==ccOpenToken)return;clearTimeout(ccLoadTimer);plate.classList.remove('unavail');plate.classList.add('paused')};
+      vid.addEventListener('loadeddata',onMeta,{once:true});
+    }else{
+      const prPlay=vid.play();
+      if(prPlay&&prPlay.catch)prPlay.catch(()=>{if(tok===ccOpenToken&&!plate.classList.contains('unavail'))plate.classList.add('paused')});
+    }
+    ccRender();
+  }
+  ccCloseLit=()=>{
+    if(ccLitIdx<0)return;
+    clearTimeout(ccLoadTimer);++ccOpenToken;
+    const sr=ccLitSource?ccLitSource.getBoundingClientRect():null,pr=plate.getBoundingClientRect();
+    ccLitIdx=-1;
+    vid.pause();vid.removeAttribute('src');vid.load();
+    document.body.classList.remove('cc-lit');$('#ccLit').setAttribute('aria-hidden','true');
+    if(sr&&pr.width&&!ccReduced){
+      const dx=(sr.left+sr.width/2)-(pr.left+pr.width/2),dy=(sr.top+sr.height/2)-(pr.top+pr.height/2),sc=Math.max(.04,sr.width/pr.width);
+      plate.style.transform=`translate(${dx}px,${dy}px) scale(${sc})`;plate.style.opacity='0';
+      ccCloseTimer=setTimeout(()=>{plate.style.transition='none';plate.style.transform='';plate.style.opacity='';void plate.offsetWidth;plate.style.transition=''},640);
+    }
+    ccRender();
+  };
+  vid.addEventListener('playing',()=>{clearTimeout(ccLoadTimer);plate.classList.remove('unavail','paused');plate.classList.add('playing')});
+  vid.addEventListener('error',()=>{if(ccLitIdx<0)return;clearTimeout(ccLoadTimer);plate.classList.remove('playing','paused');plate.classList.add('unavail')});
+  vid.addEventListener('timeupdate',()=>{if(!vid.duration)return;const pct=Math.min(100,(vid.currentTime/vid.duration)*100);progFill.style.width=pct+'%';prog.setAttribute('aria-valuenow',String(Math.round(pct)))});
+  plate.addEventListener('click',e=>{if(e.target.closest('#ccSoundBtn,[data-close],#ccProg'))return;ccTogglePlay()});
+  soundBtn.addEventListener('click',e=>{e.stopPropagation();ccToggleSound()});
+  prog.addEventListener('click',e=>{e.stopPropagation();if(!vid.duration)return;const r=prog.getBoundingClientRect();vid.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*vid.duration});
+  $$('#ccLit [data-close]').forEach(el=>el.addEventListener('click',ccCloseLit));
+  let ccOriTimer=0;
+  addEventListener('resize',()=>ccLayout(false),{passive:true});
+  addEventListener('orientationchange',()=>{clearTimeout(ccOriTimer);ccOriTimer=setTimeout(()=>ccLayout(true),220)});
+  if(visualViewport){visualViewport.addEventListener('resize',()=>ccLayout(false),{passive:true});visualViewport.addEventListener('scroll',()=>ccLayout(false),{passive:true})}
+  new IntersectionObserver((es,obs)=>{if(es.some(e=>e.isIntersecting)){sec.classList.add('revealed');obs.disconnect()}},{threshold:.35}).observe(sec);
+  new IntersectionObserver(es=>{ccOnScreen=es.some(e=>e.isIntersecting);if(ccOnScreen)ccStart();else if(ccRaf){cancelAnimationFrame(ccRaf);ccRaf=0}},{threshold:0}).observe(sec);
+  ccLayout(true);ccRender();
+}
+function init(){buildHeroItems();buildCatalog();buildIris();setupReveal();initCreators();const date=new Date();date.setDate(date.getDate()+2);$('#bookDate').value=date.toISOString().slice(0,10);$('#bookDate').min=new Date().toISOString().slice(0,10);updateHeroTop();drawDisc();fillCopy(cameras[0],0);posS=0;renderItems(0);drawRing(0);setIris(.4);requestFrame()}
 init();document.fonts.ready.then(()=>{lastRingAngle=NaN;requestFrame()});
 </script>
 </body></html>

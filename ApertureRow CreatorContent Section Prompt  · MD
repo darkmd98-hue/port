@@ -1,0 +1,319 @@
+# APERTURE ROW: "Creator Content" section (3D reel sphere)
+
+Add a new section called **Creator Content** to the existing APERTURE ROW page (the vintage camera shop in Berlin). It shows the reels the shop has made, as a **3D sphere of vertical reel cards** the visitor drags to rotate. Clicking a card opens a **reel player lightbox** that plays the video. A flat grid view lists all the reels.
+
+This is a **section, not a page**. It lives inside the existing single `index.html`, with its CSS in the existing `<style>` block and its JS in the existing `<script>`. No frameworks, no bundler, no new external CSS or JS. Do not touch, redesign or restyle any existing section. The existing header, tokens, grain overlay and footer stay exactly as they are.
+
+**Placement:** between **Posters** and **Visit**, with `id="creators"`. Add a nav link **CREATORS** to the existing header nav, between POSTERS and VISIT. It uses the same style, the same blue underline that draws in on hover, and the same smooth tween to its section as the other links.
+
+**Removed from the original archive concept (do NOT build any of these):** splash screen, intro film and Skip button, a second header or wordmark, the full-screen menu, the photographer bio card, the colophon, the `body.locked` page lock, and the 16vh whole-document scroll clamp. The site already has its own header.
+
+**Namespacing:** every id and class in this section is prefixed `cc` / `cc-` (for example `#ccStage`, `#ccWorld`, `#ccOrb`, `#ccHeadline`, `.cc-card`, `#ccGrid`, `#ccLit`) so nothing collides with the existing page.
+
+---
+
+## 1. Look and tokens (reuse the existing site, add nothing new)
+
+Use the page's existing `:root` tokens:
+
+- `--bg:#0b0c0e`
+- `--ink:#eef0f3`
+- `--mute:#8d929b`
+- `--line:rgba(255,255,255,.1)`
+- `--blue:#3d7bff`
+- `--blue2:#7aa4ff`
+- `--card:#121317`
+- `--out: cubic-bezier(.16,1,.3,1)`
+- `--io: cubic-bezier(.77,0,.18,1)`
+- `--spring: cubic-bezier(.34,1.56,.64,1)`
+
+**Fonts** (already loaded by the page, no others):
+
+- **Barlow Condensed** 500/600/700, uppercase, for the headline, reel titles, grid captions and the lightbox title.
+- **Barlow Semi Condensed** 500/600, uppercase, letter-spacing .14–.28em, for labels, tags, durations and buttons.
+- **Inter** 400/500/600 for body text and notes.
+- No Playfair, no monospace.
+
+Buttons are blue pills like "BOOK A SESSION". Outlined chips are 32px tall pills with a `--line` border, like the hero chips.
+
+Section-local CSS variables on `#creators`: `--cc-persp` (set by JS per breakpoint), `--cc-hw:min(56vw,640px)`, `--cc-cw` (set by JS), `--cc-head:84px` (the header height; use 70px once the header has shrunk, or just 84px).
+
+---
+
+## 2. Reel data (placeholders to replace with the real reels)
+
+Put the reels in one JS array named `REELS`. **The number of cards is `N = REELS.length`**, so adding or removing a reel needs no other change. Each reel is:
+
+`{ title, tag, duration, note, chips:[a,b,c], video, poster, link }`
+
+- `video`: URL of the reel file (mp4). **Placeholder values:** `"REEL_VIDEO_URL_01"` … `"REEL_VIDEO_URL_12"`. The owner pastes the real URLs here.
+- `poster`: image URL for the card. **Placeholder:** cycle through the four film photos below (p1, p2, p3, p4, repeating).
+- `link`: optional URL of the original post. If empty, the "WATCH ON SOCIAL →" button is not rendered.
+
+Poster images load through the same proxy as the rest of the page:
+`https://images.higgs.ai/?default=1&output=webp&url=<encodeURIComponent(png)>&w=480&q=85` (use w=900 for the lightbox poster).
+The PNG base is `https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_<id>.png`
+
+| Key | Poster | ID |
+|---|---|---|
+| p1 | Berlin street with yellow tram | `20261123_063528_7094557c-58c4-4ba4-9166-0336dd238901` |
+| p2 | laughing woman on rooftop | `20261123_063529_aa416f7c-8fd5-4a58-bd98-25614addbb3f` |
+| p3 | misty lake with rowing boat | `20261123_063555_769d745e-3f9e-4c8d-a6d9-95f7f2da27f5` |
+| p4 | black-and-white man reading in café | `20261123_063554_53d93f22-8b9c-4147-8f61-a53f9d8785ce` |
+
+If a real `poster` is supplied it is used as is. Otherwise use the placeholder poster above.
+
+**12 sample reels** (sample copy to be replaced; copy these strings exactly for now):
+
+1. **Loading the Ranger 35** · Ranger 35 · 0:28 · poster p1 · chips: Rangefinder, 35mm, How-to. Note: "Thirty seconds, one roll, no fumbling. How a serviced rangefinder loads."
+2. **Inside the Bench** · The Bench · 0:41 · poster p4 · chips: Servicing, 48-point check, Behind the scenes. Note: "A 48-point check in fast forward, from the first seal to the last shutter test."
+3. **Square Frames, Waist Level** · Okta 6×6 · 0:34 · poster p2 · chips: Medium format, 120 film, Street. Note: "Looking down into the ground glass and shooting a roll of 120 across Berlin."
+4. **First Roll on the Norda** · Norda SLR · 0:37 · poster p4 · chips: SLR, 35mm, First roll. Note: "A first-time film shooter, a fully mechanical SLR and a split-prism finder."
+5. **Night Out, 1996 Style** · Pip 90 · 0:19 · poster p2 · chips: Compact, Flash, Night. Note: "Flash on, zoom in. The Pip 90 does what point-and-shoots always did best."
+6. **Home Movies, Golden Hour** · Kino 8 · 0:45 · poster p3 · chips: Super 8, Cine, Power zoom. Note: "Super 8 through the power zoom, eighteen frames a second of pure grain."
+7. **Unfolding the Falta** · Falta 6×9 · 0:23 · poster p1 · chips: Folding, 120 film, 6×9. Note: "Bellows out, eight huge frames on a roll."
+8. **Tram Line, Morning** · Ranger 35 · 0:31 · poster p1 · chips: Street, Berlin, 35mm. Note: "A morning of street frames, yellow tram included."
+9. **Rooftop Portraits** · Okta 6×6 · 0:26 · poster p2 · chips: Portrait, Medium format, Rooftop. Note: "Soft light, slow shutter and a laugh caught on the ground glass."
+10. **Lake Mist** · Falta 6×9 · 0:39 · poster p3 · chips: Landscape, Folding, Dawn. Note: "A rowing boat, a still lake and one very large negative."
+11. **Café, Black and White** · Norda SLR · 0:33 · poster p4 · chips: Black & white, SLR, Interior. Note: "One roll of monochrome and a quiet corner table."
+12. **Scan Day** · The Bench · 0:52 · poster p3 · chips: Developing, Scanning, Workflow. Note: "Negatives out of the tank and onto the light table."
+
+---
+
+## 3. Section structure and layers
+
+```html
+<section id="creators" aria-label="Creator Content">
+  <div class="cc-pin">
+    <div class="cc-top">…label…</div>
+    <div id="ccStage">
+      <div id="ccWorld">
+        <div id="ccOrb"></div>
+        <h2 id="ccHeadline"><span class="inner"></span></h2>
+      </div>
+    </div>
+    <div class="cc-vig"></div>
+    <div class="cc-credit">…</div>
+    <div class="cc-cue">…</div>
+    <button id="ccGridBtn" class="cc-gridbtn" aria-label="Toggle all reels grid">…</button>
+  </div>
+</section>
+<div id="ccGrid">…</div>
+<div id="ccLit">…</div>
+<div id="ccCursor">…</div>
+```
+
+- `#creators`: relative, background `--bg`, 1px top hairline `--line`, height `calc(100vh + 36vh)` (also `100dvh`). The extra 36vh of scroll is the zoom (dolly). Past it the page scrolls on normally into Visit.
+- `.cc-pin`: `position:sticky; top:0; height:100vh/100dvh; overflow:hidden`. Behind everything, a soft blue glow: `radial-gradient(circle at 50% 54%, rgba(61,123,255,.10), transparent 60%)`.
+- `#ccStage`: absolute inset 0, z-index 10, `perspective: var(--cc-persp)`, `perspective-origin:50% 50%`, overflow hidden, `touch-action:none`. On `pointer:coarse`, `touch-action:pan-y` so a vertical swipe still scrolls the page.
+- `.cc-vig`: absolute inset 0, z-index 12, pointer-events none, radial gradient ellipse 88% 92% at 50% 50%: transparent 48%, `rgba(11,12,14,.3)` 80%, `rgba(11,12,14,.78)` 100%. It fades out while the grid view or lightbox is open.
+- `#ccGrid` z-index 45 (below the header at 50). `#ccLit` z-index 95 (above the header). `#ccCursor` z-index 300.
+
+**Top-left label** `.cc-top`: left `max(20px,3.6vw)`, top `calc(var(--cc-head) + 22px)`. A Barlow Semi Condensed label "CREATOR CONTENT" in `--blue2`, then a 72px hairline whose blue fill is 100% wide, then "12 REELS" in `--mute` (the number is `N`). Same look as the hero index "01 —— 06".
+
+**Credit card** `.cc-credit` (replaces the old bio card): fixed to the stage bottom-left, left `max(20px,3.6vw)`, bottom 28px, max-width min(320px, 46vw). A Barlow Condensed 600 uppercase 19px line "MADE AT THE BENCH", then an Inter 13px paragraph in `#c3c7cf`, line-height 1.6: "Short films from the shop floor and the street, all shot on the cameras we sell and service." Hidden (opacity 0, translateY 10px) while the grid view or lightbox is open, and under 640px.
+
+**Scroll cue** `.cc-cue`: centred at the bottom of the stage, 10px Barlow Semi Condensed uppercase, letter-spacing .24em, color `rgba(238,240,243,.42)`. A 44×1px line with a `--blue2` bar sweeping across it (2.6s ease infinite), then the label "DRAG TO ROTATE · TAP A REEL". Hidden under 640px and while the grid view or lightbox is open.
+
+**Grid button** `#ccGridBtn`: bottom-right of the stage (right `max(20px,3.6vw)`, bottom 28px), 44×44, 2×2 grid of 4px-gap squares (`--ink`, radius 2px). Hover: squares go white and scale .86. In grid view the first square translates (3px,3px) and the fourth (−3px,−3px). It is only shown while `#creators` is on screen (IntersectionObserver), and stays visible while the grid view is open so it can close it.
+
+---
+
+## 4. The 3D sphere (the circle and its centre are the same point)
+
+The title sits at the exact centre of the sphere. Copy this CSS verbatim:
+
+```css
+#ccWorld{
+  position:absolute; top:calc(50% + 40px); left:50%;
+  width:0; height:0;
+  transform-style:preserve-3d;
+  will-change:transform;
+}
+#ccOrb{
+  position:absolute; top:0; left:0;
+  width:0; height:0;
+  transform-style:preserve-3d;
+  opacity:1; transform:none;
+}
+#ccHeadline{
+  position:absolute; top:0; left:0;
+  width:var(--cc-hw);
+  margin-left:calc(var(--cc-hw) / -2);
+  text-align:center;
+  font-family:"Barlow Condensed",sans-serif;
+  font-weight:600; text-transform:uppercase;
+  font-size:clamp(40px, 6vw, 96px);
+  line-height:.9; letter-spacing:.01em;
+  color:var(--ink);
+  text-shadow:0 2px 34px rgba(0,0,0,.6);
+  pointer-events:none; user-select:none; -webkit-user-select:none;
+}
+#ccHeadline .inner{
+  position:absolute; top:0; left:0; width:100%;
+  transform:translateY(-50%);
+}
+```
+
+(The 40px on `#ccWorld`'s `top` lowers the sphere half the header height so it sits in the visible area under the header. It is on `#ccWorld` in CSS only; JS never adds a translate.)
+
+Rules that keep the title dead centre:
+
+- `#ccHeadline` is a **sibling** of `#ccOrb`, both absolute at the same 0×0 point inside the 3D world. It is not a child of the orb and not a fixed overlay. Nearer cards pass in front of it.
+- Horizontal centring is `margin-left: calc(var(--cc-hw) / -2)`, a pixel value. Never a percentage (the parent is 0 wide).
+- Vertical centring is `transform: translateY(-50%)` on `.inner`, forever. Never move it to the h2, and never set a transform on `.inner` from JS.
+- Never centre with position:fixed, `translate(-50%,-50%)`, flex, grid or `margin:auto`. JS rewrites the h2's transform every frame.
+
+The headline text is **"SHOT ON THE ROW"**: four inline-block word spans separated by normal spaces, `style="--i:0"` … `"--i:3"`. Each starts `opacity:0; transform:translateY(.42em); filter:blur(7px)`. These entrance styles are on the spans only. When `#creators` has class `revealed`, each span goes to opacity 1, no transform, blur 0, with transitions opacity 1.05s, transform 1.15s, filter 1.05s, delay `calc(.5s + var(--i) * .085s)`.
+
+`--cc-hw` is `min(56vw,640px)`; at max-width 640px it is `min(84vw,360px)`; at max-width 380px it is `min(88vw,320px)`.
+
+**Distribute the cards on a Fibonacci sphere** (N = `REELS.length`, `GA = π(3 − √5)`):
+
+```
+for i in 0..N-1:
+  y = 1 - (i/(N-1))*2
+  rad = sqrt(max(0, 1 - y*y))
+  theta = i * GA
+  x = cos(theta)*rad
+  z = sin(theta)*rad
+  lat = asin(y)*180/π
+  lon = atan2(x, z)*180/π
+```
+
+Each card is `div.cc-card` with `data-idx=i`, containing `figure > img` plus a duration pill. Its transform is `translate3d(x*R px, -y*R px, z*R px) rotateY(lon deg) rotateX(lat deg)`. Store the unit vector so layout can rerun. Never add a translate to `#ccOrb` or `#ccWorld`.
+
+**All cards are portrait (9:16, like a reel).**
+
+- Card size: width `--cc-cw`, height `cw * 16/9`, `margin-left:-cw/2`, `margin-top:-(cw*16/9)/2`.
+- Radius R from the stage's usable height: `availH = innerHeight − 84`, `hr = .36 / .40 / .44` and `wr = .46 / .50 / .56` at width ≤380 / ≤640 / else, `floor = 108 / 120 / 150`, `R = max(floor, min(460, availH*hr, innerWidth*wr))`.
+- Card width scale: `.32 / .34 / .36` at ≤380 / ≤640 / else, `--cc-cw = round(max(64, R*scale))`.
+- `--cc-persp`: 620px ≤380, 760px ≤640, 920px ≤900, else 1150px.
+- Ignore resize deltas under 20px. Relayout on resize, orientationchange (after 220ms) and visualViewport resize/scroll.
+
+**Card chrome:**
+
+- `figure`: fills the card, overflow hidden, radius 4px, background `--card`. Hover scale 1.045 over .5s ease. `img`: object-fit cover, opacity 0 until class `.in` then 1 (transition .8s ease-out after reveal).
+- Depth is a flat wash, not a CSS filter: `figure::after` inset 0, `background:rgba(11,12,14,var(--d,0))`, inset box-shadow `0 0 0 1px rgba(255,255,255,.1)`, radius 4px, pointer-events none.
+- Duration pill (bottom-left, 8px inset): "▸ 0:28" in Barlow Semi Condensed 10px, letter-spacing .14em, color `--ink`, background `rgba(11,12,14,.7)`, padding 3px 7px, radius 999px. The ▸ is `--blue2`.
+- Posters are loaded as plain `<img>` through the proxy at w=480 (no canvas decoding). `loading` is eager for all cards.
+
+**Camera loop** (`requestAnimationFrame`, one synchronous frame first). **The loop only runs while `#creators` is on screen** (IntersectionObserver start/stop), so it costs nothing when the visitor is elsewhere on the page.
+
+- State: `spin 0`, `tilt −4°`, `camZ 0`, `dragX/dragY 0`, `velX/velY 0`, pitch limit 32°.
+- The sphere does not auto-rotate. It only carries drag momentum: when not dragging and no reel is open, `drag += vel; vel *= .94;` snap to 0 under .002; keep `tilt + dragY` inside ±32°. Frozen while a reel is open.
+- Section progress `p = clamp((scrollY − sectionTop) / (sectionHeight − innerHeight), 0, 1)`. **Cache `sectionTop` and `sectionHeight` on resize; never read layout inside the loop.**
+- Zoom only dollies forward: `camZTarget = p * min(64, R*.12)`, `camZ += (target − camZ) * .075`. Never fly through the sphere.
+- `sx = tilt + dragY`, `sy = spin + dragX`.
+- `#ccWorld.style.transform` is exactly `translateZ(camZ px) rotateY(sy deg) rotateX(sx deg)`. No translateX/Y.
+- **Headline:** every frame set only `#ccHeadline.style.transform = rotateX(-sx deg) rotateY(-sy deg) translateZ((R*.62) px)` and `style.opacity = max(0, 1 − p*.55)`. The order is mandatory (translateZ applies first, then the two counter-rotations), so the words stay square to the camera on the optical centre.
+- Per card: rotate its unit vector by yaw/pitch to get world depth `zf` in −1..1. `base = .14 + .86*((zf+1)/2)^.85`, `shade = 1 − min(1, p*1.6)`, `dim = shade*(1 − base)`. `near = perspective*.66`; `fade = 1`, or if `(zf*R + camZ) > near` then `max(0, 1 − (absZ − near)/190)`. When a reel is open add .78 to every dim (clamped to 1) and set the opened card's fade to 0, because the player plate replaces it. Write opacity and `--d` only when the value changes.
+
+**Drag:**
+
+- Pointerdown on `#ccStage` (ignored if a reel is open): remember the `.cc-card` under the cursor before `setPointerCapture` retargets the event. Mouse and pen rotate immediately and capture. Touch only captures once the gesture is clearly horizontal: after 10px, if vertical distance > horizontal × 1.15, cancel the drag and let the page scroll.
+- Yaw from horizontal, pitch from vertical, **.13° per pixel**, no roll.
+- A drag must not also click: slop 14px on coarse pointers, 6px otherwise. Click opens the card that was under the cursor at pointerdown.
+
+**Reveal:** when `#creators` is first 35% visible (IntersectionObserver, once), add `revealed` to it. That plays the headline word entrance and fades in `.cc-top`, `.cc-credit`, `.cc-cue` and `#ccGridBtn` (1.2s, .15s delay). The sphere itself is already laid out and running before that, so nothing jumps.
+
+---
+
+## 5. Flat grid view `#ccGrid`
+
+- Fixed inset 0, z-index 45, scrollable, background `--bg`, opacity 0 and `pointer-events:none` until `body.cc-gridview`, transition .6s. Padding: top `calc(var(--cc-head) + 40px)`, sides `max(20px,3.6vw)`, bottom 80px.
+- A top row: label "ALL REELS" in `--blue2` and the count "12" in `--mute`, plus an outlined pill button "BACK TO THE SPHERE" that closes the grid.
+- `.rows`: grid `repeat(auto-fill, minmax(190px, 1fr))`, gap `clamp(10px,1.4vw,20px)`, max-width 1680px, centred.
+- Each `figure` is `aspect-ratio: 9/16`, radius 4px, background `--card`, cursor pointer, `data-idx`. `img` is cover, opacity .85; hover scale 1.05 and opacity 1 over .8s. Duration pill as on the sphere cards.
+- `figcaption`: Barlow Condensed 600 uppercase 18px, bottom gradient from transparent to `rgba(11,12,14,.88)`, padding 28px 14px 14px, with the camera tag under the title in Barlow Semi Condensed 10px `--blue2`. Hidden (opacity 0, translateY 6px) until hover.
+- While the grid view is on: `#ccStage` gets opacity 0, blur 14px and no pointer events, and the vignette fades out. Clicking a figure opens the player.
+
+---
+
+## 6. Reel player lightbox `#ccLit`
+
+- Fixed inset 0, z-index 95, grid, `place-items:center`, padding `clamp(64px, 9vh, 96px) max(20px,3.6vw)`. Opacity 0 until `body.cc-lit`. `.scrim` is an empty click-catcher with no dimming, so the archive stays visible in the dark.
+- Layout on desktop: two columns, the **plate on the left** and the **meta on the right**, centred as a group, gap `clamp(28px, 4vw, 64px)`, max-width 1040px.
+- `.plate`: a 9:16 box, height `min(78vh, 760px)` (use `dvh` too), width auto, radius 6px, background `--card`, box-shadow `0 30px 90px rgba(0,0,0,.75)`, 1px `--line` ring. Transition transform .62s ease, opacity .42s ease.
+  - Inside: `<img>` poster (cover) under a `<video>` (cover, `playsinline`, `muted`, `loop`, `preload="none"`, `disablepictureinpicture`).
+  - **Tap/click the video** toggles play/pause (a large round blue play glyph fades in when paused).
+  - **Progress bar:** 3px at the bottom of the plate, `rgba(255,255,255,.18)` track with a `--blue` fill driven by `timeupdate`. Clicking it seeks.
+  - **Sound button** (bottom-right of the plate, 44×44, outlined round, label "SOUND OFF" / "SOUND ON" in Barlow Semi Condensed 10px under a speaker icon). Reels start muted so autoplay works. The choice persists across reels for the session.
+  - **Close button** on the plate: top 12px right 12px, "CLOSE", min 44×44, outlined, radius 6px, background `rgba(11,12,14,.5)`, hover border `--ink`. `data-close`.
+- `.meta` (right column), vertically centred:
+  - label: the reel's `tag` in `--blue2` (Barlow Semi Condensed, .24em) with "· 0:28" in `--mute`
+  - `h3#ccLitTitle`: Barlow Condensed 600 uppercase, `clamp(34px, 4vw, 64px)`, line-height .92
+  - `#ccLitNote`: Inter 15px, line-height 1.6, color `#c3c7cf`, max-width 38ch
+  - the three chips (outlined, 32px)
+  - a row: blue pill "WATCH ON SOCIAL →" (only when `link` exists) and two outlined round 44px buttons "‹" and "›" for previous / next reel
+  - the counter "03 / 12" in `--mute`
+- **Open behaviour:** show the already-loaded card poster immediately in the plate. Set title, tag, note, chips. Then set `video.src` (only now), call `play()`. If it plays, fade the poster out. If it errors (placeholder or broken URL) or is still loading after 3s, keep the poster and show a small label "REEL UNAVAILABLE" over it; never leave a black box. Ignore stale opens with a token. Lock page scroll with `body.cc-lit{overflow:hidden}`.
+- **FLIP** the plate from the clicked card's rect (sphere card or grid figure) to its resting place: measure, set transition none, `transform: translate(dx,dy) scale(cardW/plateW)` and opacity 0, force reflow, clear inline transition/transform/opacity so the CSS animates it home. Scale floor .04.
+- **Close:** pause the video and clear `src`, clear the focused card immediately so it lights back up, remove `body.cc-lit`, FLIP back toward the source card (opacity 0), and after 640ms strip the inline transform with transition none. Clicking `[data-close]` or the scrim also closes.
+- **Prev/next** (buttons and ← → keys): swap to the neighbouring reel in place with a quick .25s cross-fade (no FLIP). Wrap around.
+- **Keyboard:** Esc closes the player first, then the grid view. Space toggles play/pause while the player is open. `M` toggles sound.
+- Only one video ever plays at a time.
+
+---
+
+## 7. Cursor pill `#ccCursor` (fine pointers only)
+
+Same idea as the camera hover in the hero. A blue pill reading "● PLAY REEL" (blinking record dot, Barlow Semi Condensed 11px, letter-spacing .18em, white on `--blue`) that follows the pointer with lerp .2 via `translate3d` on rAF. It is shown only while the pointer is over a `.cc-card` or a grid `figure`, and hidden while the player is open, while dragging, and on `hover:none` / `pointer:coarse`. Its scale/opacity transition is .25s ease.
+
+---
+
+## 8. Responsive (breakpoints match the rest of the site)
+
+**max-width 860px**
+
+- plate height `min(72vh, 640px)`; the lightbox stacks to one column (plate above, meta below, centred), gap 18px, and scrolls if needed
+- grid columns `minmax(150px, 1fr)`
+- headline `clamp(34px, 11vw, 58px)`
+
+**max-width 640px**
+
+- `--cc-hw:min(84vw,360px)`
+- hide `.cc-credit` and `.cc-cue`
+- grid is 2 columns, gap 8px, captions always visible at 13px
+- lightbox padding `calc(60px + env(safe-area-inset-top)) 16px 28px`, plate height `min(64vh, 560px)`, title `clamp(26px, 8vw, 36px)`
+- grid button bottom-right 16px
+
+**max-width 380px**
+
+- `--cc-hw:min(88vw,320px)`
+- grid becomes 1 column
+- chips hidden in the lightbox
+
+**max-height 520px and landscape**
+
+- hide `.cc-credit` and `.cc-cue`
+- headline `clamp(22px, 7vh, 40px)`
+- lightbox is two columns again, plate height `calc(100dvh − 90px)`
+
+`prefers-reduced-motion`: all animations .01ms, transitions .14s, no momentum, and no autoplay in the lightbox (the poster shows with a play button until the visitor taps).
+
+---
+
+## 9. Performance rules
+
+- The rAF loop runs only while `#creators` is visible.
+- `sectionTop`/`sectionHeight` are cached. There are no layout reads in the loop.
+- Card `opacity` and `--d` are written only when the value changes.
+- No CSS filters on cards. Depth is a wash.
+- Videos are never preloaded. A video element gets a `src` only when its reel is open, and loses it on close.
+
+---
+
+## 10. Check before you finish
+
+- A **CREATORS** link is in the header nav and scrolls smoothly to the section, which sits between Posters and Visit. Every other section is untouched.
+- The colours are the site's (`#0b0c0e`, `#eef0f3`, `#8d929b`, `#3d7bff`, `#7aa4ff`, `#121317`) and the fonts are Barlow Condensed, Barlow Semi Condensed and Inter only.
+- With the section revealed and no drag, "SHOT ON THE ROW" is in the exact middle of the ring of reel cards on both axes, on desktop and on a 390px phone. Rotating the sphere keeps the words in that centre while the cards turn around them.
+- Cards are portrait 9:16 with a duration pill. The sphere does not auto-rotate, it carries drag momentum, and scrolling through the section dollies in gently, then the page scrolls on to Visit.
+- Clicking a card FLIPs a player out of it. The reel plays muted with a working sound button, progress bar, prev/next, and Esc to close. A placeholder or broken video URL shows the poster and "REEL UNAVAILABLE", never a black box.
+- The grid view lists all reels and opens the same player.
+- No console errors, no horizontal scroll at 320, 375, 768 or 1440 wide, and nothing hidden under the header.
+
+## Output
+
+The complete updated `index.html`: the existing page, plus the Creator Content section (CSS in the existing style block, JS in the existing script), the CREATORS nav link, and the `REELS` array with the 12 sample reels above ready to be replaced with the real video URLs.
